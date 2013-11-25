@@ -653,10 +653,12 @@ createOrderFlag | _Function_ | Функция, определяющая, буд�
 el | _String_ | ID элемента-контейнера виджета <br> Пример: `'mswidget'`  | - | -
 errorsEl | _String_ | ID элемента-контейнера для ошибок внутренней валидации виджета<br> Пример: `'ms_errors'`  | - | -
 getCity | _Function_ | Функция, возвращающая город назначения в формате `{'value': 'Город' }` или `{'value': 'Город, Регион'}`. Если вернется false, город будет автоопределен. <br> Пример: `function(){ return {'value': 'Москва, Московская область'} }`| - | _Object_ / _false_
-height | _Number_ | Высота одной единицы средней товарной позиции | - | -
+height | _Number_ | Высота одной единицы средней товарной позиции См. также: [length](#CartWidget.parameters.length), [width](#CartWidget.parameters.width)| - | -
 houseEl | _String_ | jQuery-selector поля c номером дома (Увеличит точность автоопределения индекса). <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_house'`  | - | -
 indexEl | _String_ | jQuery-selector поля, в которое будет записан автоматически определенный индекс. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_index'`  | - | -
 itemsDimensions | _Array_ of _Array_ | Массив измерений товарных позиций в корзине. Формат каждого элемента массива: `[измерение, измерение, измерение, количество]` Например, в корзине 2 товара размерами 10х10х10 и 1 товар размерами 150х20х10, в таком случае значение данного параметра будет иметь вид `[ [10,10,10,2], [150,20,10,1] ]` | - | -
+length | _Number_ | Длина одной единицы средней товарной позиции См. также: [height](#CartWidget.parameters.height), [width](#CartWidget.parameters.width) | - | -
+onDeliveryChange | _Function_ | Функция, вызывающаяся при каждой смене варианта доставки. На входе либо объект с данными о выбранном варианте, либо `null`, если произошел сброс выбора. <br> Пример: <pre><code>function (delivery) {</code><br><code> if (delivery !== null) { </code><br><code>  alert('Стоимость доставки: ' + delivery.cost_with_rules)</code><br><code> }</code><br>}</pre> | _Object_ / _null_ | -
 1 | 2 | 3 | 3 | 3
 
 
