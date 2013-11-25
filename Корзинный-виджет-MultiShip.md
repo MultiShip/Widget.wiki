@@ -535,12 +535,13 @@ HTML:
 </body>
 ```
 
+<a name="wiki-widget-api">
+## API виджета
 
-__________________________________________________________________________________________________________
 <a name="wiki-mswidget"></a>
-#### mswidget 
+### mswidget 
 
-Методы
+#### Методы
 
 * **ready(callback)**
 
@@ -633,26 +634,20 @@ mswidget.setIndex(123456)
 
     Описание: экземпляр класса [CartWidget-nw](#CartWidget). Устанавливается после вызова метода [initCartWidget](#mswidget.methods.initCartWidget)
 
-События
+<a name="wiki-CartWidget"></a>
+### CartWidget(params)
 
-<a name="wiki-mswidget.events.mswidget.city.change"></a>
-* **mswidget.city.change**
-    
-    Вызывается: из метода [setCity](#mswidget.methods.setCity)
+<a name="wiki-CartWidget.parameters"></a>
+#### Параметры конструктора
 
-    Описание: При вызове этого события осуществляется перезагрузка вариантов доставки для нового города. Также вызывается параметр корзинного виджета [onCityChange-nw](#CartWidget.parameters.onCityChange)
+* *Object* **params** - параметры конфигурации виджета.
 
-<a name="wiki-mswidget.events.mswidget.paymentMethod.change"></a>
-* **mswidget.paymentMethod.change**
+    Возможные параметры:
 
-    Вызывается: из метода [setPaymentMethod](#mswidget.methods.setPaymentMethod)
-
-    Описание: При вызове этого события осуществляется перезагрузка вариантов доставки, т.к. некоторые варианты доставки имеют ограничение по методу оплаты.
+Имя | Тип | Описание | Входные параметры | Возвращаемые значения
+--- | --- | --- | --- | --- 
+*Still* | `renders` | **nicely** | **nicely** | **nicely**
+1 | 2 | 3 | 3 | 3
 
 
-<a name="wiki-mswidget.events.mswidget.index.change"></a>
-* **mswidget.index.change**
-
-    Вызывается: из метода [setIndex](#mswidget.methods.setIndex)
-
-    Описание: При вызове этого события осуществляется перезагрузка вариантов доставки, т.к. некоторые варианты доставки имеют ограничение по индексу
+#### Методы
