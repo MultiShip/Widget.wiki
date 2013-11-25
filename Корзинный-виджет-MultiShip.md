@@ -648,6 +648,10 @@ mswidget.setIndex(123456)
 --- | --- | --- | --- | --- 
 autocomplete | _Array_ of _String_| Параметр, отвечающий за настройку автодополнения. Массив типов автодополнений, которые будут применяться в конкретном виджете.<br> Типы автодополнения: <ul><li>city (автодополнение города)</li><li>street (автодополнение улицы)</li><li>index (автоопределение индекса)</li></ul> См. также: [cityEl](#CartWidget.parameters.cityEl), [streetEl](#CartWidget.parameters.streetEl), [houseEl](#CartWidget.parameters.houseEl), [indexEl](#CartWidget.parameters.indexEl) <br> Пример: `['city', 'street', 'index']`| - | -
 cityEl | _String_ | jQuery-selector поля, к которому будет применено автодополнение по городу. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_city'`  | - | -
+cost | _Function_ | Функция, которая должна вернуть общую стоимость заказа <br> Пример: `function () { return cart.totalCost}`  | - | _Number_
+createOrderFlag | _Function_ | Функция, определяющая, будет ли запущена внутренняя валидация виджета и последующее создание временного заказа в cookie, либо же будет сразу запущено создание заказа в CMS (например, если выбран один из вариантов доставки, не относящихся к вариантам доставки MultiShip, в таком случае создавать заказ в MultiShip не нужно.) <br> См. также: [runOrderCreation](#CartWidget.parameters.runOrderCreation) <br> Пример: `function () { return $('#multiship_delivery').is(':checked') }`  | - | _Boolean_
+el | _String_ | ID элемента-контейнера виджета <br> Пример: `'mswidget'`  | - | -
+errorsEl | _String_ | ID элемента-контейнера для ошибок внутренней валидации виджета<br> Пример: `'ms_errors'`  | - | -
 1 | 2 | 3 | 3 | 3
 
 
