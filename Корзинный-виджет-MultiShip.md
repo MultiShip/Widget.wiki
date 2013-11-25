@@ -646,7 +646,8 @@ mswidget.setIndex(123456)
 
 Имя | Тип | Описание | Входные параметры | Возвращаемые значения
 --- | --- | --- | --- | --- 
-autocomplete | _Array_ of _String_| Параметр, отвечающий за настройку автодополнения. Массив типов автодополнений, которые будут применяться в конкретном виджете.<br> Типы автодополнения: <ul><li>city (автодополнение города)</li><li>street (автодополнение улицы)</li><li>index (автоопределение индекса)</li></ul> См. также параметры [cityEl](#CartWidget.parameters.cityEl), [streetEl](#CartWidget.parameters.streetEl), [houseEl](#CartWidget.parameters.houseEl), [indexEl](#CartWidget.parameters.indexEl)| - | -
+autocomplete | _Array_ of _String_| Параметр, отвечающий за настройку автодополнения. Массив типов автодополнений, которые будут применяться в конкретном виджете.<br> Типы автодополнения: <ul><li>city (автодополнение города)</li><li>street (автодополнение улицы)</li><li>index (автоопределение индекса)</li></ul> См. также: [cityEl](#CartWidget.parameters.cityEl), [streetEl](#CartWidget.parameters.streetEl), [houseEl](#CartWidget.parameters.houseEl), [indexEl](#CartWidget.parameters.indexEl) <br> Пример: `['city', 'street', 'index']`| - | -
+cityEl | _String_ | jQuery-selector поля, к которому будет применено автодополнение по городу. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_city'`  | - | -
 1 | 2 | 3 | 3 | 3
 
 
