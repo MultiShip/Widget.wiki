@@ -591,42 +591,6 @@ mswidget.ready(function(){alert('Виджет загружен')})
 mswidget.setCity({'value': 'Москва'})
 ```
 
-<a name="wiki-mswidget.methods.setPaymentMethod"></a>
-* **setPaymentMethod(method)**
-
-    Входные параметры:
-
-    * *Number* **method** - идентификатор метода оплаты. Возможные значения: **1** - наличными при получении, **3** - предоплата.
-
-    Вызывает события: [mswidget.paymentMethod.change](#mswidget.events.mswidget.paymentMethod.change)
-
-    Возвращает: -
-
-    Описание: устанавливает используемый метод оплаты
-
-    Пример:
-```javascript
-mswidget.setPaymentMethod(3)
-```
-
-<a name="wiki-mswidget.methods.setIndex"></a>
-* **setIndex(index)**
-
-    Входные параметры:
-
-    * *Number* **index** - индекс адреса назначения.
-
-    Вызывает события: [mswidget.index.change](#mswidget.events.mswidget.index.change)
-
-    Возвращает: -
-
-    Описание: устанавливает индекс места отправления
-
-    Пример:
-```javascript
-mswidget.setIndex(123456)
-```
-
 Свойства
 
 <a name="wiki-mswidget.property.cartWidget"></a>
