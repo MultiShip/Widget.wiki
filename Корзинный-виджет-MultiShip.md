@@ -100,6 +100,7 @@ HTML:
 <div><label data-mswidget-open><input type="radio" name="delivery">Доставка Multiship</label></div>
 ```
 
+<a name="wiki-cart_widget_example"></a>
 Однако, при нажатии на этот элемент пока ничего не произойдет. Мы передали в [initCartWidget](#mswidget.methods.initCartWidget) пустой объект, а для открытия виджета некоторые параметры необходимы. Ниже приведена инициализация виджета с минимальным набором параметров, необходимых для открытия виджета и отображения вариантов доставки.
 
 ```html
@@ -307,8 +308,6 @@ HTML:
 * Индекс \*
 * Выбранный способ оплаты
 * Товарные позиции заказа
-
-_Есть возможность создавать заказы даже в случае отсутствия некоторых необходимых данных (отмеченных \*). Для этого необходимо использовать параметр [createOrderDraft](#CartWidget.parameters.createOrderDraft) (пока не реализовано)_
 
 Механизм создания заказа через виджет работает следующим образом:
 
@@ -565,13 +564,13 @@ mswidget.ready(function(){alert('Виджет загружен')})
 
     Входные параметры:
 
-    * *Object* **params** - набор конфигурационных параметров корзинного виджета. [См. описание параметров корзинного виджета-nw](#cart_widget_params)
+    * *Object* **params** - набор конфигурационных параметров корзинного виджета. [См. описание параметров корзинного виджета](#CartWidget.parameters)
 
     Возвращает: <a href="http://api.jquery.com/Types/#Promise" target="_blank">*jQuery Promise*</a>
 
     Описание: асинхронно инициализирует корзинный виджет, записывает его экземпляр в свойство [cartWidget](#mswidget.property.cartWidget)
 
-    Пример: [Пример инициализации корзинного виджета-nw](#cart_widget_examples)
+    Пример: [Пример инициализации корзинного виджета](#cart_widget_example)
 
 <a name="wiki-mswidget.methods.setCity"></a>
 * **setCity(city)**
@@ -579,8 +578,6 @@ mswidget.ready(function(){alert('Виджет загружен')})
     Входные параметры:
 
     * *Object* **city** - объект, определяющий город, в который будет осуществляться доставка. Пример: `{'value': 'Москва'}`, `{'value': 'Киров, Кировская область', 'location_id': 29}`
-
-    Вызывает события: [mswidget.city.change](#mswidget.events.mswidget.city.change)
 
     Возвращает: -
 
@@ -598,7 +595,7 @@ mswidget.setCity({'value': 'Москва'})
 
     Значение: *CartWidget*
 
-    Описание: экземпляр класса [CartWidget-nw](#CartWidget). Устанавливается после вызова метода [initCartWidget](#mswidget.methods.initCartWidget)
+    Описание: экземпляр класса [CartWidget](#CartWidget). Устанавливается после вызова метода [initCartWidget](#mswidget.methods.initCartWidget)
 
 <a name="wiki-CartWidget"></a>
 ### CartWidget(params)
@@ -612,28 +609,89 @@ mswidget.setCity({'value': 'Москва'})
 
 Имя | Тип | Описание | Входные параметры | Возвращаемые значения
 --- | --- | --- | --- | --- 
-autocomplete | _Array_ of _String_| Параметр, отвечающий за настройку автодополнения. Массив типов автодополнений, которые будут применяться в конкретном виджете.<br> Типы автодополнения: <ul><li>city (автодополнение города)</li><li>street (автодополнение улицы)</li><li>index (автоопределение индекса)</li></ul> См. также: [cityEl](#CartWidget.parameters.cityEl), [streetEl](#CartWidget.parameters.streetEl), [houseEl](#CartWidget.parameters.houseEl), [indexEl](#CartWidget.parameters.indexEl) <br> Пример: `['city', 'street', 'index']`| - | -
-cityEl | _String_ | jQuery-selector поля, к которому будет применено автодополнение по городу. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_city'`  | - | -
-cost | _Function_ | Функция, которая должна вернуть общую стоимость заказа <br> Пример: `function () { return cart.totalCost}`  | - | _Number_
-createOrderFlag | _Function_ | Функция, определяющая, будет ли запущена внутренняя валидация виджета и последующее создание временного заказа в cookie, либо же будет сразу запущено создание заказа в CMS (например, если выбран один из вариантов доставки, не относящихся к вариантам доставки MultiShip, в таком случае создавать заказ в MultiShip не нужно.) <br> См. также: [runOrderCreation](#CartWidget.parameters.runOrderCreation) <br> Пример: <pre><code>function () {</code><br> return $('#multiship_delivery').is(':checked')</code><br>}</pre>  | - | _Boolean_
-el | _String_ | ID элемента-контейнера виджета <br> Пример: `'mswidget'`  | - | -
-errorsEl | _String_ | ID элемента-контейнера для сообщений об ошибках внутренней валидации виджета<br> Пример: `'ms_errors'`  | - | -
-getCity | _Function_ | Функция, возвращающая город назначения в формате `{'value': 'Город' }` или `{'value': 'Город, Регион'}`. Если вернется false, город будет автоопределен. <br> Пример: <pre><code>function () {</code><br> return {'value': 'Москва, Московская область'}</code><br>}</pre>| - | _Object_ / _false_
-height | _Number_ | Высота одной единицы средней товарной позиции См. также: [length](#CartWidget.parameters.length), [width](#CartWidget.parameters.width)| - | -
-houseEl | _String_ | jQuery-selector поля c номером дома (Увеличит точность автоопределения индекса). <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_house'`  | - | -
-indexEl | _String_ | jQuery-selector поля, в которое будет записан автоматически определенный индекс. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_index'`  | - | -
-itemsDimensions | _Array_ of _Array_ | Массив измерений товарных позиций в корзине. Формат каждого элемента массива: `[измерение, измерение, измерение, количество]` Например, в корзине 2 товара размерами 10х10х10 и 1 товар размерами 150х20х10, в таком случае значение данного параметра будет иметь вид `[ [10,10,10,2], [150,20,10,1] ]` | - | -
-length | _Number_ | Длина одной единицы средней товарной позиции См. также: [height](#CartWidget.parameters.height), [width](#CartWidget.parameters.width) | - | -
-onDeliveryChange | _Function_ | Функция, вызывающаяся при каждой смене варианта доставки. На входе либо объект с данными о выбранном варианте, либо `null`, если произошел сброс выбора. <br> Пример: <pre><code>function (delivery) {</code><br><code> if (delivery !== null) { </code><br><code>  alert('Стоимость : ' + delivery.cost_with_rules)</code><br><code> }</code><br>}</pre> | _Object_ / _null_ | -
-onLoad | _Function_ | Функция, вызывающаяся по завершению загрузки корзинного виджета. | - | -
-order | _Object_ | Объект заказа. Содержит поля, значения которых будут переданы в заказ в личном кабинете MultiShip. <br> Пример: см. [Подробное описание параметра order](#CartWidget.parameters.order.detailed) | - | -
-runOrderCreation | _Function_ | Данная функция должна обеспечивать запуск создания заказа в CMS. Т.е., либо это отправка формы на сервер (вызов события submit), либо вызов какой либо функции - зависит от конкретной CMS. <br> Пример: <pre>function () {ms$('#order_form').submit()}</pre> | - | -
-selectMsVariant | _Function_ | Данная функция должна осуществлять выбор нативного для CMS варианта доставки, обозначающего доставку MultiShip (если таковой вариант присутствует). Т.е., если, например, в корзине уже есть несколько вариантов доставки, и в административной панели CMS был добавлен еще один вариант "доставка MultiShip", для индикации того, что заказ будет доставлен через MultiShip.  <br> См.также: [unSelectMsVariant](#CartWidget.parameters.unSelectMsVariant) <br> Пример: <pre>function () {</code><br> ms$('#ms_delivery').prop('checked', true)</code><br>}</pre> | - | -
-setCity | _Function_ | Функция-обработчик для случая, когда город автоопределяется. Позволяет, например, установить значением поля "Город" авто-определенный город.  <br> Пример: <pre>function (city, region) {</code><br> ms$('#city').val(city + ', ' + region)</code><br>}</pre> | _String_ city, _String_ region | -
-streetEl | _String_ | jQuery-selector поля, к которому будет применено автодополнение по улице. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_street'`  | - | -
-totalItemsQuantity | _Function_ | Функция, возвращающая общее количество товаров в корзине. Источник зависит от конкретной CMS. Не требуется, если указан параметр [itemsDimensions](#CartWidget.parameters.itemsDimensions) <br> Пример: `function () {return cart.totalQuantity;}`  | - | _Number_
-unSelectMsVariant | _Function_ | Данная функция должна осуществлять снятие выбора с нативного для CMS варианта доставки, обозначающего доставку MultiShip (если таковой вариант присутствует). Т.е., если, например, в корзине уже есть несколько вариантов доставки, и в административной панели CMS был добавлен еще один вариант "доставка MultiShip", для индикации того, что заказ будет доставлен через MultiShip.  <br> См.также: [selectMsVariant](#CartWidget.parameters.selectMsVariant) <br> Пример: <pre>function () {</code><br> ms$('#ms_delivery').prop('checked', false)</code><br>}</pre> | - | -
-weight | _Function_ | Функция, возвращающая общий количество товаров в корзине. Способ получения веса зависит от конкретной CMS. <br> Пример: `function () {return cart.totalWeight;}` | - | _Number_
-width | _Number_ | Ширина одной единицы средней товарной позиции См. также: [height](#CartWidget.parameters.height), [length](#CartWidget.parameters.length)  | - | -
+autocomplete<a name="wiki-CartWidget.parameters.autocomplete"></a> | _Array_ of _String_| Параметр, отвечающий за настройку автодополнения. Массив типов автодополнений, которые будут применяться в конкретном виджете.<br> Типы автодополнения: <ul><li>city (автодополнение города)</li><li>street (автодополнение улицы)</li><li>index (автоопределение индекса)</li></ul> См. также: [cityEl](#CartWidget.parameters.cityEl), [streetEl](#CartWidget.parameters.streetEl), [houseEl](#CartWidget.parameters.houseEl), [indexEl](#CartWidget.parameters.indexEl) <br> Пример: `['city', 'street', 'index']`| - | -
+cityEl<a name="wiki-CartWidget.parameters.cityEl"></a> | _String_ | jQuery-selector поля, к которому будет применено автодополнение по городу. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_city'`  | - | -
+cost<a name="wiki-CartWidget.parameters.cost"></a> | _Function_ | Функция, которая должна вернуть общую стоимость заказа <br> Пример: `function () { return cart.totalCost}`  | - | _Number_
+createOrderFlag<a name="wiki-CartWidget.parameters.createOrderFlag"></a> | _Function_ | Функция, определяющая, будет ли запущена внутренняя валидация виджета и последующее создание временного заказа в cookie, либо же будет сразу запущено создание заказа в CMS (например, если выбран один из вариантов доставки, не относящихся к вариантам доставки MultiShip, в таком случае создавать заказ в MultiShip не нужно.) <br> См. также: [runOrderCreation](#CartWidget.parameters.runOrderCreation) <br> Пример: <pre><code>function () {</code><br> return $('#multiship_delivery').is(':checked')</code><br>}</pre>  | - | _Boolean_
+el<a name="wiki-CartWidget.parameters.el"></a> | _String_ | ID элемента-контейнера виджета <br> Пример: `'mswidget'`  | - | -
+errorsEl<a name="wiki-CartWidget.parameters.errorsEl"></a> | _String_ | ID элемента-контейнера для сообщений об ошибках внутренней валидации виджета<br> Пример: `'ms_errors'`  | - | -
+getCity<a name="wiki-CartWidget.parameters.getCity"></a> | _Function_ | Функция, возвращающая город назначения в формате `{'value': 'Город' }` или `{'value': 'Город, Регион'}`. Если вернется false, город будет автоопределен. <br> Пример: <pre><code>function () {</code><br> return {'value': 'Москва, Московская область'}</code><br>}</pre>| - | _Object_ / _false_
+height<a name="wiki-CartWidget.parameters.height"></a> | _Number_ | Высота одной единицы средней товарной позиции См. также: [length](#CartWidget.parameters.length), [width](#CartWidget.parameters.width)| - | -
+houseEl<a name="wiki-CartWidget.parameters.houseEl"></a> | _String_ | jQuery-selector поля c номером дома (Увеличит точность автоопределения индекса). <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_house'`  | - | -
+indexEl<a name="wiki-CartWidget.parameters.indexEl"></a> | _String_ | jQuery-selector поля, в которое будет записан автоматически определенный индекс. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_index'`  | - | -
+itemsDimensions<a name="wiki-CartWidget.parameters.itemsDimensions"></a> | _Array_ of _Array_ | Массив измерений товарных позиций в корзине. Формат каждого элемента массива: `[измерение, измерение, измерение, количество]` Например, в корзине 2 товара размерами 10х10х10 и 1 товар размерами 150х20х10, в таком случае значение данного параметра будет иметь вид `[ [10,10,10,2], [150,20,10,1] ]` | - | -
+length<a name="wiki-CartWidget.parameters.length"></a> | _Number_ | Длина одной единицы средней товарной позиции См. также: [height](#CartWidget.parameters.height), [width](#CartWidget.parameters.width) | - | -
+onDeliveryChange<a name="wiki-CartWidget.parameters.onDeliveryChange"></a> | _Function_ | Функция, вызывающаяся при каждой смене варианта доставки. На входе либо объект с данными о выбранном варианте, либо `null`, если произошел сброс выбора. <br> Пример: <pre><code>function (delivery) {</code><br><code> if (delivery !== null) { </code><br><code>  alert('Стоимость : ' + delivery.cost_with_rules)</code><br><code> }</code><br>}</pre> | _Object_ / _null_ | -
+onLoad<a name="wiki-CartWidget.parameters.onLoad"></a> | _Function_ | Функция, вызывающаяся по завершению загрузки корзинного виджета. | - | -
+order<a name="wiki-CartWidget.parameters.order"></a> | _Object_ | Объект заказа. Содержит поля, значения которых будут переданы в заказ в личном кабинете MultiShip. <br> Пример: см. [Подробное описание параметра order](#CartWidget.parameters.order.detailed) | - | -
+runOrderCreation<a name="wiki-CartWidget.parameters.runOrderCreation"></a> | _Function_ | Данная функция должна обеспечивать запуск создания заказа в CMS. Т.е., либо это отправка формы на сервер (вызов события submit), либо вызов какой либо функции - зависит от конкретной CMS. <br> Пример: <pre>function () {ms$('#order_form').submit()}</pre> | - | -
+selectMsVariant<a name="wiki-CartWidget.parameters.selectMsVariant"></a> | _Function_ | Данная функция должна осуществлять выбор нативного для CMS варианта доставки, обозначающего доставку MultiShip (если таковой вариант присутствует). Т.е., если, например, в корзине уже есть несколько вариантов доставки, и в административной панели CMS был добавлен еще один вариант "доставка MultiShip", для индикации того, что заказ будет доставлен через MultiShip.  <br> См.также: [unSelectMsVariant](#CartWidget.parameters.unSelectMsVariant) <br> Пример: <pre>function () {</code><br> ms$('#ms_delivery').prop('checked', true)</code><br>}</pre> | - | -
+setCity<a name="wiki-CartWidget.parameters.setCity"></a> | _Function_ | Функция-обработчик для случая, когда город автоопределяется. Позволяет, например, установить значением поля "Город" авто-определенный город.  <br> Пример: <pre>function (city, region) {</code><br> ms$('#city').val(city + ', ' + region)</code><br>}</pre> | _String_ city, _String_ region | -
+streetEl<a name="wiki-CartWidget.parameters.streetEl"></a> | _String_ | jQuery-selector поля, к которому будет применено автодополнение по улице. <br> См.также: [autocomplete](#CartWidget.parameters.autocomplete) <br> Пример: `'#input_street'`  | - | -
+totalItemsQuantity<a name="wiki-CartWidget.parameters.totalItemsQuantity"></a> | _Function_ | Функция, возвращающая общее количество товаров в корзине. Источник зависит от конкретной CMS. Не требуется, если указан параметр [itemsDimensions](#CartWidget.parameters.itemsDimensions) <br> Пример: `function () {return cart.totalQuantity;}`  | - | _Number_
+unSelectMsVariant<a name="wiki-CartWidget.parameters.unSelectMsVariant"></a> | _Function_ | Данная функция должна осуществлять снятие выбора с нативного для CMS варианта доставки, обозначающего доставку MultiShip (если таковой вариант присутствует). Т.е., если, например, в корзине уже есть несколько вариантов доставки, и в административной панели CMS был добавлен еще один вариант "доставка MultiShip", для индикации того, что заказ будет доставлен через MultiShip.  <br> См.также: [selectMsVariant](#CartWidget.parameters.selectMsVariant) <br> Пример: <pre>function () {</code><br> ms$('#ms_delivery').prop('checked', false)</code><br>}</pre> | - | -
+weight<a name="wiki-CartWidget.parameters.weight"></a> | _Function_ | Функция, возвращающая общий количество товаров в корзине. Способ получения веса зависит от конкретной CMS. <br> Пример: `function () {return cart.totalWeight;}` | - | _Number_
+width<a name="wiki-CartWidget.parameters.width"></a> | _Number_ | Ширина одной единицы средней товарной позиции См. также: [height](#CartWidget.parameters.height), [length](#CartWidget.parameters.length)  | - | -
 
+<a name="wiki-CartWidget.methods"></a>
 #### Методы
+
+<a name="wiki-CartWidget.methods.open"></a>
+* **open()**
+
+    Входные параметры: -
+
+    Возвращает: -
+
+    Описание: Отображает модальное окно виджета с вариантами доставки (получает город и загружает их, после чего отображает, если открытие происходит в первый раз)
+
+    Пример:
+```javascript
+mswidget.cartWidget.open()
+```
+
+<a name="wiki-MsOrder"></a>
+### MsOrder
+
+<a name="wiki-MsOrder.methods"></a>
+#### Методы
+
+<a name="wiki-MsOrder.methods.createOrder"></a>
+* **createOrder()**
+
+    Входные параметры: -
+
+    Возвращает: <a href="http://api.jquery.com/Types/#Promise" target="_blank">*jQuery Promise*</a>
+
+    Описание: Осуществляет проверку флага [createOrderFlag](#CartWidget.parameters.createOrderFlag), в случае истины собирает данные заказа ([order](#CartWidget.parameters.order)), осуществляет валидацию, и либо отображает ошибки, либо создает заказ в cookie, после чего запускает [runOrderCreation](#CartWidget.parameters.runOrderCreation). В случае, если значение [createOrderFlag](#CartWidget.parameters.createOrderFlag) - ложь, сразу запускает [runOrderCreation](#CartWidget.parameters.runOrderCreation)
+
+    Пример:
+```javascript
+mswidget.cartWidget.order.createorder().done(function (created) {
+  if (created) {
+    console.log('Заказ успешно сохранен в cookie')
+  } else {
+    console.log('Ошибки валидации, заказ не сохранен в cookie')
+  }
+})
+```
+
+<a name="wiki-MsOrder.methods.confirmOrder"></a>
+* **confirmOrder(orderData)**
+
+    Входные параметры: _Object_ orderData
+
+    Возвращает: <a href="http://api.jquery.com/Types/#Promise" target="_blank">*jQuery Promise*</a>
+
+    Описание: Получает заказ из cookie, после чего отправляет запрос на его создание в MultiShip. Можно передать объект с полями (не обязательно), аналогичный объекту [order](#CartWidget.parameters.order). В случае если какие то поля уже заполнены, их значения будут перезаписаны новыми, и не будут предварительно валидироваться. Ответ, получаемый в Promise, идентичен ответу метода createOrder в openAPI MultiShip.
+
+    Пример:
+```javascriptg
+mswidget.cartWidget.order.confirmOrder({'order_num': 501}).done(function (data) {
+  if (data.status == 'ok') {
+    console.log('Заказ успешно создан в MultiShip', data)
+  } else {
+    console.log('Заказ не создан', data)
+  }
+})
+```
