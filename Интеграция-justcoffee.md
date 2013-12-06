@@ -1,19 +1,27 @@
-cms: 1C-Битрикс
+**cms**: 1C-Битрикс
 
-в админ.панели добавлен вариант доставки MultiShip:
+### Изменения в админ. панели
+
+в админ. панели добавлен вариант доставки MultiShip:
 ![](http://i.imgur.com/6pgOeOm.png)
 
-в админ.панели добавлено 2 свойства заказа:
+в админ. панели добавлено 2 свойства заказа:
 ![](http://i.imgur.com/ppKy9SZ.png)
 
-в админ.панели добавлена группа для свойств заказа:
+в админ. панели добавлена группа для свойств заказа:
 ![](http://i.imgur.com/AAg5Sny.png)
+
+### Изменения в коде
 
 Создана копия шаблона компонента sale.order.ajax **template_ms**
 
-`/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms`
+`/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms`  
+  
+  
 
-Добавлен код виджета в файл **/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms/template.php**
+В файле **/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms/template.php**
+
+Добавлен код:
 
 ```html
 <!-- MultiShip Widget Start -->
@@ -210,7 +218,11 @@ mswidget.ready(function () {
 <!-- MultiShip Widget End -->
 ```
 
-Добавлен код для скрытия служебных полей в форме в файл **/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms/props.php**
+Что делает: инициализация виджета, блоки-контейнеры для виджета и сообщений об ошибках
+
+В файле **/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms/props.php**
+
+Добавлен код:
 
 ```php
 //Code Block For MultiShip Start
@@ -233,7 +245,11 @@ if('ms_hidden' == $arProperties["GROUP_NAME"]) {
 <?php if(!$isHidden): ?><br><?php endif; //Line Is Changed By MultiShip?>
 ```
 
-Добавлен код, записывающий стоимость доставки MultiShip в заказ, перед сохранением, в файл **/bitrix/php_interface/init.php** 
+Что делает: скрывает свойства заказа в форме оформления заказа, те, что добавлены в группу свойств ms_hidden
+
+В файле **/bitrix/php_interface/init.php** 
+
+Добавлен код:
 
 ```php
  //MultiShip start
@@ -248,3 +264,15 @@ function SetMultiShipDeliveryCost(&$arFields)
 }
 //MultiShip end
 ```
+
+Что делает: записывает стоимость доставки MultiShip в поле "Стоимость доставки" заказа
+
+В файле **/bitrix/templates/two_column/components/bitrix/sale.order.ajax/template_ms/delivery.php**
+
+изменена **строка 80**
+
+```html
+<input type="radio" id="ID_DELIVERY_ID_<?= $arDelivery["ID"] ?>" name="<?=$arDelivery["FIELD_NAME"]?>" value="<?= $arDelivery["ID"] ?>"<?if ($arDelivery["CHECKED"]=="Y" && $arDelivery["ID"] != 5) echo " checked";?> onclick="submitForm('', this);">
+```
+
+Что делает: передает элемент в submitForm, снимает выбор по умолчанию с варианта доставки MultiShip
