@@ -26,7 +26,7 @@
 ```html
 <!-- MultiShip Widget Start -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>  
+<script src="https://multiship.ru/widget/loader?resource_id=125&sid=278&key=c9a08b56989cf8b17cb45d9dc7f8fd86"></script>  
 <script type="text/javascript">
 mswidget.ready(function () {
   var HIDDEN_DESCRIPTION_ID = 'ORDER_PROP_24';
@@ -121,6 +121,7 @@ mswidget.ready(function () {
       });
 
       ms$('#' + MS_RADIO_ID).prop('checked', false);
+      ms$('#' + ADDRESS_ID).val('');
     },
     'onDeliveryChange': function (delivery) {
       var $descriptionBlock = ms$('#' + MS_RADIO_ID).
@@ -136,7 +137,7 @@ mswidget.ready(function () {
         if (delivery.pickuppoint) {
           ms$('#' + ADDRESS_ID).val(desc);
         }
-        var itemsCost = parseFloat(ms$('td:contains("Товаров на:")').next('td').text());
+        var itemsCost = parseFloat(ms$('td:contains("Товаров на:")').next('td').text().replace(' руб', '').replace(' ', ''));
         var $deliveryCost = ms$('td:contains("Доставка:")').next('td');
         var $totalCost = ms$('td:contains("Итого:")').next('td');
         var totalCost = delivery.cost_with_rules + itemsCost;
@@ -193,13 +194,25 @@ mswidget.ready(function () {
         return items;
       }
     },
-    'errorsEl': 'ms_errors',
+	'onValidationEnd': function (errorMessages) {
+		ms$('#ms_errors').remove();
+		if(errorMessages.length > 0) {
+			var $errorsEl = ms$('<div id="ms_errors" class="errortext" style="font-weight: bold;font-size: 14px;color: red;text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.4);border: 1px solid rgb(209, 209, 209);padding: 5px 0 5px 20px;background: linear-gradient(to bottom, rgb(247, 247, 247) 0%, rgb(198, 198, 198) 100%) repeat scroll 0% 0% transparent;margin:0 0 10px 0"></div>');
+			var $ul = ms$('<ul></ul>');
+			ms$.each(errorMessages, function(index, message){
+				$ul.append('<li>'+message+'</li>');
+			});
+			$errorsEl.html($ul);
+			ms$('#order_form_content').prepend($errorsEl);
+			ms$(window).scrollTop($errorsEl.position().top - 20);
+		}
+    },
 //запустить сабмит формы, когда валидация успешно прошла и заказ создан в cookie,
 //либо если createOrderFlag вернул false
     'runOrderCreation': function () { submitForm('Y') },
 //создавать заказ в cookie для его последующего создания в MultiShip только если выбрана доставка MultiShip
     'createOrderFlag': function () {
-      return ms$('#' + MS_RADIO_ID).is(':checked')
+      return ms$('#' + MS_RADIO_ID).is(':checked') || $('[name="DELIVERY_ID"]').length === 1;
     },
 //снятие выбора с варианта доставки Multiship (настроенного в CMS)
     'unSelectMsVariant': function () {
@@ -213,7 +226,6 @@ mswidget.ready(function () {
 });
 </script>
 <div id="mswidget" class="ms-widget-modal"></div>
-<div id="ms_errors"></div>
 <!-- MultiShip Widget End -->
 ```
 
