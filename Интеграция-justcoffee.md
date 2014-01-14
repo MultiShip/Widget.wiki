@@ -26,7 +26,7 @@
 ```html
 <!-- MultiShip Widget Start -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=125&sid=278&key=c9a08b56989cf8b17cb45d9dc7f8fd86"></script>  
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>  
 <script type="text/javascript">
 mswidget.ready(function () {
   var HIDDEN_DESCRIPTION_ID = 'ORDER_PROP_24';
