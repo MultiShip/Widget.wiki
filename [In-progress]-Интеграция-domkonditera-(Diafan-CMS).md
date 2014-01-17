@@ -169,3 +169,8 @@ foreach ($result['rows'] as $item)
 }
 //
 ```
+
+```php
+//Block for MultiShip widget errors
+echo '<div id="ms_errors"></div>';
+```
