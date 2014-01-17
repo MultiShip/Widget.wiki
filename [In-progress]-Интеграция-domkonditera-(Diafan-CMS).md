@@ -127,3 +127,45 @@
 <div id="mswidget" class="ms-widget-modal"></div>
 <!-- -->
 ```
+
+В файле **/modules/cart/views/cart.view.form.php**
+
+Добавлен код для отображения номера заказа после оформления
+
+```php
+  //For Multiship order num sync
+  if (isset($_SESSION['order']))
+  {
+    $orderNum = end($_SESSION['order']);
+    reset($_SESSION['order']);
+    if (!isset($_SESSION['last_shown_num']) || $_SESSION['last_shown_num'] < $orderNum)
+    {
+      echo 'Заказ <span id="multiship_order_num">' . $orderNum . '</span> успешно создан.';
+      $_SESSION['last_shown_num'] = $orderNum;
+    }
+  }
+  //
+```
+
+Добавлен код для передачи габаритов на страницу оформления заказа
+
+```php
+//Dimensions for MultiShip widget
+foreach ($result['rows'] as $item)
+{
+  $itemId = explode('_', $item['id']);
+  $itemId = $itemId[0];
+  $props = DB::query("SELECT dspe.value1, dsp.name1, dsp.id
+   FROM dk_shop_param_element dspe
+    LEFT JOIN dk_shop_param dsp ON dsp.id = dspe.param_id
+     WHERE dspe.element_id=%d", $itemId);
+  $propsToDom = array();
+  while($row = DB::fetch_array($props))
+  {
+    $row['count'] = $item['count'];
+    $propsToDom[] = $row;
+  }
+  echo '<div style="display:none;" data-ms-measures="">'.json_encode($propsToDom).'</div>';
+}
+//
+```
