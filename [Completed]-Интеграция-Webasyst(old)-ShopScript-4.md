@@ -169,3 +169,8 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 </script>
 {/literal}
 ```
+Замена кнопки
+```html
+<input type="submit" name="continue_button" class="checkout_buttons" value="{'checkout_next_step'|transcape}" style="display:none" >
+		<input type="button" value="{'checkout_next_step'|transcape}" data-mswidget-createorder name="continue_button" class="checkout_buttons">
+```
