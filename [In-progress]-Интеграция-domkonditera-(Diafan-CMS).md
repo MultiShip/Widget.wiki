@@ -12,12 +12,12 @@
 
 ### Изменения в коде
 
-В файле **/themes/site.php**
+В файле **/themes/site-cart.php**
 Добавлен код виджета перед закрывающим тегом body
 ```html
 <!-- Multiship Widget -->
-  <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-  <script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>  
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script type="text/javascript" src="https://multiship.ru/widget/loader?resource_id=2155&sid=1411&key=815d2e5be9941618f26282a120871678"></script>
 <script type="text/javascript">
 if (window.location.pathname == '/shop/basket/') {
   mswidget.ready(function () {
@@ -34,15 +34,15 @@ if (window.location.pathname == '/shop/basket/') {
     var totalWeight = 0;
     ms$('[data-ms-measures]').each(function () {
       var count,
-        width = 10,
-        height = 10,
-        length = 10;
+        width = 0.01,
+        height = 0.01,
+        length = 0.01;
       var props = ms$.parseJSON(ms$(this).text());
       ms$.each(props, function (index, prop) {
         count = prop.count;
         switch (prop.id) {
           case '7':
-            totalWeight += parseFloat(prop.value1.replace(',', '.'));
+            totalWeight += parseFloat(prop.value1.replace(',', '.')) * count;
             break;
           case '8':
             width = parseFloat(prop.value1);
@@ -65,7 +65,7 @@ if (window.location.pathname == '/shop/basket/') {
     mswidget.initCartWidget({
       //получить указанный пользователем город
       'getCity': function () {
-        var city = ms$('.order_form_param4').val();
+        var city = ms$('.order_form_param4 input').val();
         if (city) {
           return {value: city};
         } else {
@@ -81,9 +81,9 @@ if (window.location.pathname == '/shop/basket/') {
       'el': 'mswidget',
 
 //        //габариты 1 единицы усредненного товара
-      'length': 10,
-      'width': 10,
-      'height': 10,
+      'length': 0.01,
+      'width': 0.01,
+      'height': 0.01,
 
       'itemsDimensions': function () {
         return dimensions;
@@ -96,7 +96,7 @@ if (window.location.pathname == '/shop/basket/') {
 
       //общий вес товаров в корзине
       'weight': function () {
-        return 1
+        return totalWeight
       },
 
       //общая стоимость товаров в корзине
@@ -112,7 +112,7 @@ if (window.location.pathname == '/shop/basket/') {
         }
 
         //добавляем копию кнопки "Оформить заказ"
-        var $submitButton = ms$('.button_wrap').last().find('input:submit');
+        var $submitButton = ms$('.cart_form.ajax .button_wrap').last().find('input:submit');
         var $newSubmitButton = $submitButton.clone();
         $newSubmitButton.
           attr('type', 'button').attr('data-mswidget-createorder', '');
@@ -252,12 +252,14 @@ if (window.location.pathname == '/shop/basket/') {
       //запустить сабмит формы, когда валидация успешно прошла и заказ создан в cookie,
       //либо если createOrderFlag вернул false
       'runOrderCreation': function () {
-        ms$('form.cart_form').submit();
+        ms$('.cart_form.ajax input:submit').click();
       },
       //создавать заказ в cookie для его последующего создания в MultiShip только если выбрана доставка MultiShip
       'createOrderFlag': function () {
         return ms$(MS_RADIO_SELECTOR).is(':checked');
-      }
+      },
+      'autocomplete': ['city'],
+      'cityEl': '.order_form_param4 input'
     })
   });
 }
