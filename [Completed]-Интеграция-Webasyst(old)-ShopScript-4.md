@@ -22,4 +22,4 @@ $ms_shipping_data = json_encode($_SESSION['xPOST']['_F0F0']['forms_data']['shipp
 printf("<script type='text/javascript'>var ms_shipping_data = ".$ms_shipping_data." </script>");
 printf("<script type='text/javascript'>var ms_product = ".$productsPack." </script>");
 {/php}
-```php
+```
