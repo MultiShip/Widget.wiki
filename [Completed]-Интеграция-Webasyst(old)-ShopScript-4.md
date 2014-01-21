@@ -8,7 +8,7 @@
 
 Добавлен код:
 1. Для выполнения php кода на некоторых страницах, необходимо включить php-тэги (файл class.viewsc.php, директория /published/SC/html/scripts/classes, строка $this->security_settings['PHP_TAGS'] = true;).
-2. В файле checkout.shipping.html (страница выбора доставки) добавить:
+2. **В файле checkout.shipping.html** (страница выбора доставки) добавить:
 ```php
 {php}
 $productsPack = array();
@@ -22,4 +22,150 @@ $ms_shipping_data = json_encode($_SESSION['xPOST']['_F0F0']['forms_data']['shipp
 printf("<script type='text/javascript'>var ms_shipping_data = ".$ms_shipping_data." </script>");
 printf("<script type='text/javascript'>var ms_product = ".$productsPack." </script>");
 {/php}
+```
+
+```html
+<div id="ms_errors"></div>	
+<div id="mswidget" class="ms-widget-modal"></div>
+	<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+	<script src="http://multiship.local/widget/loader?resource_id=875&sid=514&key=6f0c0f35d5cc6d7a918a47e195ca89f3"></script> 
+{literal}	
+	<script>
+	$(document).ready(function(){
+	$("form[name=MainForm] tr label:contains('Доставка MultiShip')").attr('data-mswidget-open', '');
+	$("#shipping-method-11").click( function(){
+		if( $(this).is(':checked') ){
+			$("form[name=MainForm] tr label:contains('Доставка MultiShip')").click();
+		}
+	});
+	var element = $("form[name=MainForm] tr:contains('Доставка MultiShip') td:eq(2) strong");
+	$(element).append("<span id='delivery_data'></span>");
+	});
+	
+  mswidget.ready(function(){
+  var quantity = $('#shpcrtgc').text().replace(/[^\d.]/g, "");
+  function getTotalParams(){
+		var cost = weight = 0;
+		var totalObj = {};
+		$.each(ms_product, function(key, value){
+			cost += parseFloat(value.price);
+			weight += parseFloat(value.weight)
+		})
+		totalObj = {'cost':cost, 'weight':weight};
+		return totalObj;
+	}
+	
+	
+    mswidget.initCartWidget({
+	
+      //city
+      'getCity': function () {
+        var city = ms_shipping_data.city;
+        if (city) {
+          return {value: city};
+        } else {
+          return false;
+        }
+      },
+
+      //id элемента-контейнера
+      'el': 'mswidget',
+
+      //габариты 1 единицы усредненного товара
+      'length': 10,
+      'width': 10,
+      'height': 10,
+
+      //общее количество товаров в корзине
+      'totalItemsQuantity': function () { return quantity; },
+
+      //общий вес товаров в корзине
+      'weight': function () { return getTotalParams().weight; },
+
+      //общая стоимость товаров в корзине
+      'cost': function () { return getTotalParams().cost; },
+
+      //обработка автоматически определенного города
+      'setCity': function (city, region) { ms$('#city').val(city + ', ' + region) },
+
+      //обработка смены варианта доставки
+      'onDeliveryChange': function (delivery) {
+        //если выбран вариант доставки, выводим его описание и закрываем виджет, иначе произошел сброс варианта,
+        //очищаем описание
+        if (delivery) {
+          var description = mswidget.cartWidget.view.helper.getDeliveryDescription(delivery);
+		  $('#delivery_data').text(': '+description);
+          mswidget.cartWidget.close();
+        } else {
+          ms$('#delivery_description').text('');
+        }
+      },
+
+      //завершение загрузки корзинного виджета
+      'onLoad': function () {
+        //при клике на радиокнопку, если это не радиокнопка "Доставка Multiship", сбрасываем выбранную доставку
+        //в виджете
+        ms$(document).on('click', 'input:radio[name="shippingMethodID"]', function () {
+          if (ms$(this).not('#shipping-method-11')) {
+            mswidget.cartWidget.setDeliveryVariant(null);
+          }
+        });
+      },
+
+      //снятие выбора с варианта доставки Multiship (настроенного в CMS)
+      'unSelectMsVariant': function () { ms$('#shipping-method-11').prop('checked', false) },
+
+      //создавать заказ в cookie для его последующего создания в MultiShip только если выбрана доставка MultiShip
+      'createOrderFlag': function () { return ms$('#shipping-method-11').is(':checked') },
+
+      //необходимые для создания заказа поля
+      //возможно указывать и другие поля, см. объект Order в MultiShip SDK
+      'order': {
+        //имя, фамилия, телефон, улица, дом, индекс
+        'recipient_first_name': function () { return ms_shipping_data.first_name; },
+        'recipient_last_name': function () { return ms_shipping_data.last_name; },
+        'recipient_phone': function () { return ms_shipping_data.c_fields[1].replace(/[^\d.]/g, ""); },
+		'recipient_comment': function () { return ms_shipping_data.address; },
+		
+
+        //выбранный метод оплаты
+        'order_payment_method': function () {
+          var CASH = 1,
+              PREPAID = 3;
+          var orderPaymentMethod;
+          if (ms$('#payment_cash').is(':checked')) {
+            orderPaymentMethod = CASH;
+          } else {
+            orderPaymentMethod = PREPAID;
+          }
+          return 1
+        },
+
+        //товарные позиции в заказе (возможные )
+        //возможно указывать и другие поля, см. объект OrderItem в MultiShip SDK
+        'order_items': function () {
+		
+          var items = [];
+		  $.each(ms_product, function(key, value){
+			items.push({
+            'orderitem_name': value.name,
+            'orderitem_quantity': 1,
+            'orderitem_cost': value.price
+          });
+		 })       
+          return items;
+        }
+      },
+
+      //id элемента для вывода ошибок валидации. Вместо него можно указать параметр onValidationEnd, для кастомизации
+      //вывода ошибок
+      'errorsEl': 'ms_errors',
+
+      //запустить сабмит формы, когда валидация успешно прошла и заказ создан в cookie,
+      //либо если createOrderFlag вернул false
+      'runOrderCreation': function () { ms$('form[name=MainForm]').submit() }
+    })
+  })
+</script>
+{/literal}
 ```
