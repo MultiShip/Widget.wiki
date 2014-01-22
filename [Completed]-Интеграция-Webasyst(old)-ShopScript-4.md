@@ -8,7 +8,7 @@
 
 Добавлен код:
 1. Для выполнения php кода на некоторых страницах, необходимо включить php-тэги (файл class.viewsc.php, директория /published/SC/html/scripts/classes, строка $this->security_settings['PHP_TAGS'] = true;).
-2. **В файле checkout.shipping.html** (страница выбора доставки) добавить:
+2. **В файле checkout.shipping.html** директория /published/SC/html/scripts/templates/frontend (страница выбора доставки) добавить:
 ```php
 {php}
 $productsPack = array(); //общий массив товаров в корзине (кроме кол-ва)
@@ -215,4 +215,41 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 ```html
 <input type="submit" name="continue_button" class="checkout_buttons" value="{'checkout_next_step'|transcape}" style="display:none" >
 		<input type="button" value="{'checkout_next_step'|transcape}" data-mswidget-createorder name="continue_button" class="checkout_buttons">
+```
+Далее переходим к файлу - страница успешного заказа
+**checkout.success.html** директории /published/SC/html/scripts/templates/frontend
+```php
+{php}
+$order_id = $_SESSION['newoid'];
+$order_id = json_encode($order_id);
+printf("<script type='text/javascript'>var order_id = ".$order_id." </script>");
+{/php}
+```
+
+```html
+{literal}
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+  <script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXX&key=XXXXXXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
+<script type="text/javascript">
+  mswidget.ready(function(){
+    mswidget.initCartWidget({
+      //завершение загрузки корзинного виджета
+      'onLoad': function () {
+        //подтверждаем заказ, и передаем любые данные со страницы успешного оформления, если нужно
+        //в данном случае, номер заказа (чтобы номер заказа в CMS и в MultiShip совпадал)
+        mswidget.cartWidget.order.confirmOrder({'order_num': order_id})
+            .done(function (data) {
+              if (data.status == 'ok') {
+                console.log('Заказ создан успешно. ', data)
+              } else {
+                //при правильной интеграции, на этом этапе ошибки быть не должно, так как вся валидация
+                //происходит на этапе вызова createOrder, и здесь в cookie уже валидные данные
+                console.log('При создании заказа были ошибки.', data)
+              }
+            });
+      }
+    })
+  })
+</script>
+{/literal}
 ```
