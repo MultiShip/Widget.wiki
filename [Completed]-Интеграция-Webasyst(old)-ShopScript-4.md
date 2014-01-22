@@ -66,15 +66,16 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 	});
 	
   mswidget.ready(function(){
-  var quantity = $('#shpcrtgc').text().replace(/[^\d.]/g, "");
   function getTotalParams(){
+		var totalQuantity = 0;
 		var cost = weight = 0;
 		var totalObj = {};
 		$.each(ms_product, function(key, value){
+			totalQuantity += value.quantity;
 			cost += parseFloat(value.price);
-			weight += parseFloat(value.weight)
+			weight += parseFloat(value.weight);
 		})
-		totalObj = {'cost':cost, 'weight':weight};
+		totalObj = {'cost':cost, 'weight':weight, 'totalQuantity': totalQuantity};
 		return totalObj;
 	}
 	
@@ -99,7 +100,7 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
       'height': 10,
 
       //общее количество товаров в корзине
-      'totalItemsQuantity': function () { return quantity; },
+      'totalItemsQuantity': function () { return getTotalParams().totalQuantity; },
 
       //общий вес товаров в корзине
       'weight': function () { return getTotalParams().weight; },
