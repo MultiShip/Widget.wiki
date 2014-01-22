@@ -216,7 +216,7 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 <input type="submit" name="continue_button" class="checkout_buttons" value="{'checkout_next_step'|transcape}" style="display:none" >
 		<input type="button" value="{'checkout_next_step'|transcape}" data-mswidget-createorder name="continue_button" class="checkout_buttons">
 ```
-Далее переходим к файлу - страница успешного заказа
+3. Далее переходим к файлу - страница успешного заказа
 **checkout.success.html** директории /published/SC/html/scripts/templates/frontend
 ```php
 {php}
