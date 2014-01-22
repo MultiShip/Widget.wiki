@@ -22,7 +22,7 @@
 ```html
 <!-- MultiShip Widget -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=1977&sid=1275&key=fef244dbdab8aa0faedcae0488c76b24"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
 <script type="text/javascript">
  if (window.location.pathname == '/shop/checkout') {
 mswidget.ready(function () {
