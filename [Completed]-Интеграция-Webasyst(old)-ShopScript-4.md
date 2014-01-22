@@ -11,13 +11,36 @@
 2. **В файле checkout.shipping.html** (страница выбора доставки) добавить:
 ```php
 {php}
-$productsPack = array();
+$productsPack = array(); //общий массив товаров в корзине (кроме кол-ва)
+$weight = 0; //вес
+$quantity = 0; //количество
+$measures = ''; //габариты
+$cartContent = cartGetCartContent(); //содержимое корзины (кол-во и т.д.)
+
+
 foreach ($_SESSION['gids'] as $productID){
 $product = GetProduct($productID);
-$productsPack[] = array('price' => $product['Price'], 'weight' => $product['weight'], 'name' => $product['name']);
+
+foreach($cartContent['cart_content'] as $cartItem){
+	if($product['productID'] == $cartItem['productID'])
+	{
+		$quantity = $cartItem['quantity'];
+	}
+}
+
+foreach($product['option_values'] as $optionVal){
+	if($optionVal['name'] == 'упаковка вес кг'){
+		$weight = $optionVal['value'];
+	}
+	if($optionVal['name'] == 'упаковка габариты см'){
+		$measures = $optionVal['value'];
+	}
+}
+$weight = $weight*$quantity; //сразу считаем общий вес по одной позиции
+$productsPack[] = array('price' => $product['Price'], 'weight' => $weight, 'name' => $product['name'], 'measures' => $measures, 'quantity' => $quantity);
 }
 $productsPack = json_encode($productsPack);
-$_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']['c_fields'] $_SESSION['xPOST']['_F0F0']['forms_data']['customer_info']['_custom_fields'];
+$_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']['c_fields'] = $_SESSION['xPOST']['_F0F0']['forms_data']['customer_info']['_custom_fields'];
 $ms_shipping_data = json_encode($_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']);
 printf("<script type='text/javascript'>var ms_shipping_data = ".$ms_shipping_data." </script>");
 printf("<script type='text/javascript'>var ms_product = ".$productsPack." </script>");
