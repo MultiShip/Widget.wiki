@@ -51,7 +51,7 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 <div id="ms_errors"></div>	
 <div id="mswidget" class="ms-widget-modal"></div>
 	<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-	<script src="http://multiship.local/widget/loader?resource_id=875&sid=514&key=6f0c0f35d5cc6d7a918a47e195ca89f3"></script> 
+  <script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXX&key=XXXXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
 {literal}	
 	<script>
 	$(document).ready(function(){
@@ -77,7 +77,6 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 		totalObj = {'cost':cost, 'weight':weight};
 		return totalObj;
 	}
-	
 	
     mswidget.initCartWidget({
 	
@@ -107,6 +106,24 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 
       //общая стоимость товаров в корзине
       'cost': function () { return getTotalParams().cost; },
+	  
+	  'itemsDimensions': function () {
+	  var totMeasures = [];
+	  $.each(ms_product, function(key, val){
+		var cuts = val.measures.split('*');
+		cuts[3] = val.quantity;
+        var makeNum = cuts.map(function (x) {
+			if (isNaN(x) && x.indexOf(',') > -1 ){
+			x = x.replace(/[,]+/g, '.');
+			}
+            return parseFloat(x);
+        });
+		
+		totMeasures.push(makeNum);
+	  })   	  
+	  console.log(totMeasures);
+	  return totMeasures;
+	  },
 
       //обработка автоматически определенного города
       'setCity': function (city, region) { ms$('#city').val(city + ', ' + region) },
@@ -172,7 +189,7 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 		  $.each(ms_product, function(key, value){
 			items.push({
             'orderitem_name': value.name,
-            'orderitem_quantity': 1,
+            'orderitem_quantity': value.quantity,
             'orderitem_cost': value.price
           });
 		 })       
@@ -191,9 +208,4 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
   })
 </script>
 {/literal}
-```
-Замена кнопки
-```html
-<input type="submit" name="continue_button" class="checkout_buttons" value="{'checkout_next_step'|transcape}" style="display:none" >
-		<input type="button" value="{'checkout_next_step'|transcape}" data-mswidget-createorder name="continue_button" class="checkout_buttons">
 ```
