@@ -30,37 +30,23 @@ if (window.location.pathname == '/shop/basket/') {
     var LENGTH_PROP_ID = 9;
     var HEIGHT_PROP_ID = 10;
 
-    var dimensions = [];
-    var totalWeight = 0;
-    ms$('[data-ms-measures]').each(function () {
-      var count,
-        width = 0.01,
-        height = 0.01,
-        length = 0.01;
-      var props = ms$.parseJSON(ms$(this).text());
+    /**
+     * получение значения свойства товара по ID свойства из массива свойствя
+     * @param props
+     * @param propId
+     * @returns String
+     */
+    var getPropValueByPropId = function (props, propId) {
+      var value = null;
       ms$.each(props, function (index, prop) {
-        count = prop.count;
-        switch (prop.id) {
-          case '7':
-            totalWeight += parseFloat(prop.value1.replace(',', '.')) * count;
-            break;
-          case '8':
-            width = parseFloat(prop.value1);
-            break;
-          case '9':
-            height = parseFloat(prop.value1);
-            break;
-          case '10':
-            length = parseFloat(prop.value1);
-            break;
-          default:
+        if (prop.id == propId) {
+          value = prop.value1;
+          return false;
         }
       });
-      if (!totalWeight) {
-        totalWeight = 1;
-      }
-      dimensions.push([width, height, length, count]);
-    });
+      return value;
+    };
+
 
     mswidget.initCartWidget({
       //получить указанный пользователем город
@@ -81,22 +67,26 @@ if (window.location.pathname == '/shop/basket/') {
       'el': 'mswidget',
 
 //        //габариты 1 единицы усредненного товара
-      'length': 0.01,
-      'width': 0.01,
-      'height': 0.01,
-
-      'itemsDimensions': function () {
-        return dimensions;
-      },
+      'length': 10,
+      'width': 10,
+      'height': 10,
 
       //общее количество товаров в корзине
       'totalItemsQuantity': function () {
-        return parseInt(ms$('td.cart_count').last().text());
+        return 1; //parseInt(ms$('td.cart_count').last().text());
       },
 
       //общий вес товаров в корзине
       'weight': function () {
-        return totalWeight
+        var totalWeight = 0;
+
+        if (window.msResult && msResult.rows) {
+          ms$.each(msResult.rows, function (index, item) {
+            var count = parseInt(ms$('.cart_count input').eq(index).val());
+            totalWeight += parseFloat(getPropValueByPropId(item.props, 7).replace(',', '.')) * count;
+          });
+        }
+        return totalWeight || 1;
       },
 
       //общая стоимость товаров в корзине
@@ -143,6 +133,11 @@ if (window.location.pathname == '/shop/basket/') {
             ms$(MS_RADIO_SELECTOR).prop('checked', false)
           }
         }, 500);
+
+        //при клике на пересчитать, перезагрузить виджет
+        ms$(document).on('click', '.cart_recalc input:submit', function () {
+          mswidget.city = {};
+        })
       },
 
       'onDeliveryChange': function (delivery) {
@@ -291,22 +286,24 @@ if (window.location.pathname == '/shop/basket/') {
 
 ```php
 //Dimensions for MultiShip widget
-foreach ($result['rows'] as $item)
-{
-  $itemId = explode('_', $item['id']);
-  $itemId = $itemId[0];
-  $props = DB::query("SELECT dspe.value1, dsp.name1, dsp.id
-   FROM dk_shop_param_element dspe
-    LEFT JOIN dk_shop_param dsp ON dsp.id = dspe.param_id
-     WHERE dspe.element_id=%d", $itemId);
-  $propsToDom = array();
-  while($row = DB::fetch_array($props))
-  {
-    $row['count'] = $item['count'];
-    $propsToDom[] = $row;
-  }
-  echo '<div style="display:none;" data-ms-measures="">'.json_encode($propsToDom).'</div>';
+$msResult = $result;
+foreach ($msResult['rows'] as $key => $item) {
+	$itemId = explode('_', $item['id']);
+	$itemId = $itemId[0];
+	$props = DB::query("SELECT dspe.value1, dsp.name1, dsp.id
+		FROM dk_shop_param_element dspe
+		LEFT JOIN dk_shop_param dsp ON dsp.id = dspe.param_id
+		WHERE dspe.element_id=%d", $itemId);
+  $itemProps = array();
+	while ($row = DB::fetch_array($props)) {
+		$itemProps[] = $row;
+	}
+  $msResult['rows'][$key]['props'] = $itemProps;
 }
+$encodedResult = json_encode($msResult);
+echo <<<HEREDOC
+<script type="text/javascript">var msResult = $encodedResult;</script>
+HEREDOC;
 //
 ```
 
