@@ -9,6 +9,7 @@
 ### Добавлен код:
 1. Для выполнения php кода на некоторых страницах, необходимо включить php-тэги (файл class.viewsc.php, директория /published/SC/html/scripts/classes, строка $this->security_settings['PHP_TAGS'] = true;).
 2. **В файле checkout.shipping.html** директория /published/SC/html/scripts/templates/frontend (страница выбора доставки) добавить:
+
 ```php
 {php}
 $productsPack = array(); //общий массив товаров в корзине (кроме кол-ва)
