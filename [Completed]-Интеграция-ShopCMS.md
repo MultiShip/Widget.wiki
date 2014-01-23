@@ -2,10 +2,12 @@
 
 ### Изменения в админ. панели
 
-1. Создать через администраторскую часть способ доставки "Доставка MultiShip".
+Создать через администраторскую часть способ доставки "Доставка MultiShip".
 
 
 ### Добавлен код:
+директория /site/public_html/core/tpl/user/site
+файл order2_shipping_quick.tpl.html (продублировать в order2_shipping.tpl.html)
 
 ```php
 {php}
@@ -189,4 +191,57 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
     })
   </script>
 {/literal}
+```
+
+
+### Страница создания заказа
+
+```php
+
+{php}
+if ($_GET['order_success'] && $_GET['order_success'] == 'yes'){
+
+
+$order_id = $_GET['orderID'];
+$order_id = json_encode($order_id);
+printf("<script type='text/javascript'>var order_id = ".$order_id." </script>");
+
+
+{/php}
+
+```
+
+```html
+{literal}
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+  <script src="https://multiship.ru/widget/loader?resource_id=1836&sid=1178&key=c790c93789fe5dff8ccb1b86cd6ed599"></script>  
+<script type="text/javascript">
+  mswidget.ready(function(){
+    mswidget.initCartWidget({
+      //завершение загрузки корзинного виджета
+      'onLoad': function () {
+        //подтверждаем заказ, и передаем любые данные со страницы успешного оформления, если нужно
+        //в данном случае, номер заказа (чтобы номер заказа в CMS и в MultiShip совпадал)
+        mswidget.cartWidget.order.confirmOrder({'order_num': order_id })
+            .done(function (data) {
+              if (data.status == 'ok') {
+                console.log('Заказ создан успешно. ', data)
+              } else {
+                //при правильной интеграции, на этом этапе ошибки быть не должно, так как вся валидация
+                //происходит на этапе вызова createOrder, и здесь в cookie уже валидные данные
+                console.log('При создании заказа были ошибки.', data)
+              }
+            });
+      }
+    })
+  })
+</script>
+{/literal}
+
+```
+
+```php
+{php}
+}
+{/php}
 ```
