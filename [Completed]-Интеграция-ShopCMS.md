@@ -203,6 +203,7 @@ order2_shipping.tpl.html также
 ### Страница создания заказа
 директория /site/public_html/core/tpl/user/site
 файл order4_confirmation_quick.tpl.html
+файл order4_confirmation.tpl.html
 
 ```php
 
