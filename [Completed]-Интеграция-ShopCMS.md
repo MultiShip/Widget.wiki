@@ -4,7 +4,7 @@
 
 Создать через администраторскую часть способ доставки "Доставка MultiShip".
 ![](http://i.imgur.com/cxPTUMN.png)
-
+![](http://i.imgur.com/unL7g2V.png)
 
 ### Добавлен код:
 директория /site/public_html/core/tpl/user/site
