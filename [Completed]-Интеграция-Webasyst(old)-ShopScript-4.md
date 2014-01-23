@@ -16,8 +16,6 @@ $weight = 0; //вес
 $quantity = 0; //количество
 $measures = ''; //габариты
 $cartContent = cartGetCartContent(); //содержимое корзины (кол-во и т.д.)
-
-
 foreach ($_SESSION['gids'] as $productID){
 $product = GetProduct($productID);
 
