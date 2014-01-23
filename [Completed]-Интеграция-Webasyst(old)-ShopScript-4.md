@@ -219,6 +219,7 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 
 3. Далее переходим к файлу - страница успешного заказа
 **checkout.success.html** директории /published/SC/html/scripts/templates/frontend
+
 ```php
 {php}
 $order_id = $_SESSION['newoid'];
