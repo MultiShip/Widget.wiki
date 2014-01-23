@@ -1,13 +1,14 @@
-**cms**: ShopCMS
+**cms**: ShopCMS Для НЕ зарегистрированных пользователей
 
 ### Изменения в админ. панели
 
 Создать через администраторскую часть способ доставки "Доставка MultiShip".
+![](http://i.imgur.com/cxPTUMN.png)
 
 
 ### Добавлен код:
 директория /site/public_html/core/tpl/user/site
-файл order2_shipping_quick.tpl.html (продублировать в order2_shipping.tpl.html)
+файл order2_shipping_quick.tpl.html
 
 ```php
 {php}
@@ -48,6 +49,11 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 {/php}
 ```
 
+директория /site/public_html/core/tpl/user/site
+файл order2_shipping_quick.tpl.html
+
+для 
+order2_shipping.tpl.html также
 
 ```html
 <div id="ms_errors"></div>
@@ -195,6 +201,8 @@ printf("<script type='text/javascript'>var ms_product = ".$productsPack." </scri
 
 
 ### Страница создания заказа
+директория /site/public_html/core/tpl/user/site
+файл order4_confirmation_quick.tpl.html
 
 ```php
 
@@ -244,4 +252,62 @@ printf("<script type='text/javascript'>var order_id = ".$order_id." </script>");
 {php}
 }
 {/php}
+```
+
+**cms**: ShopCMS Для зарегистрированных пользователей
+
+директория /site/public_html/core/tpl/user/site
+файл order2_shipping.tpl.html
+
+```php
+{php}
+$productsPack = array(); //общий массив товаров в корзине (кроме кол-ва)
+$weight = 0; //вес
+$itemCost = 0; //стоимость единицы товара
+$totalCost = 0; //общая стоимость одного наименования товаров
+$quantity = 0; //количество
+$measures = ''; //габариты
+$name = ''; //название товара
+$shipping_data = array();
+
+$cartContent = cartGetCartContent(); //содержимое корзины (кол-во и т.д.)
+
+$ms_defined = get_defined_vars();
+
+foreach($cartContent['cart_content'] as $cartItem){
+	$itemCost = $cartItem['costUC'];
+    $quantity = $cartItem['quantity'];
+	$totalCost = $cartItem['costUC']*$cartItem['quantity'];
+	$name = iconv('windows-1251', 'UTF-8', $cartItem['name']);
+	
+$productsPack[] = array('quantity' => $quantity, 'itemCost' => $itemCost, 'totalCost' => $totalCost, 'name' => $name);
+}
+$regUserData = array();
+$user = regGetCustomerInfo2($_SESSION['log']);
+
+$shipping_data['total_cost'] = $cartContent['total_price'];
+$shipping_data['phone'] = $_SESSION['additional_field_1'];
+$shipping_data['first_name'] = iconv('windows-1251', 'UTF-8', $user['first_name']);
+$shipping_data['last_name'] = iconv('windows-1251', 'UTF-8', $user['last_name']);
+$shipping_data['city'] = iconv('windows-1251', 'UTF-8', $_SESSION['receiver_city']);
+$shipping_data['address'] = iconv('windows-1251', 'UTF-8', $_SESSION['receiver_address']);
+
+$productsPack = json_encode($productsPack);
+$shipping_data = json_encode($shipping_data);
+
+
+printf("<script type='text/javascript'>var ms_shipping_data = ".$shipping_data." </script>");
+printf("<script type='text/javascript'>var ms_product = ".$productsPack." </script>");
+
+{/php}
+```
+
+**Замена кнопки отправки заказа**
+
+```html
+
+<td class="hdbot"><a href="#" onclick="select_shipping_methodClickHandler(); return false;" style="display: none">{$smarty.const.CONTINUE_BUTTON}</a>
+	<a href="#" data-mswidget-createorder>{$smarty.const.CONTINUE_BUTTON}</a>
+	</td>
+
 ```
