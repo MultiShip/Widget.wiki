@@ -22,7 +22,7 @@
 ```html
 <!-- MultiShip Widget -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
+<script src="https://multiship.ru/widget/loader?resource_id=1977&sid=1275&key=fef244dbdab8aa0faedcae0488c76b24"></script>
 <script type="text/javascript">
  if (window.location.pathname == '/shop/checkout') {
 mswidget.ready(function () {
@@ -88,13 +88,6 @@ mswidget.ready(function () {
  },
 
  'onLoad': function () {
- //если страница с номером только что созданного заказа, то создаем заказ в MS
- if (document.location.search.indexOf('ORDER_ID') !== -1) {
- var $formDiv = ms$('#order_form_div');
- var orderNum = $formDiv.find('b').first().text().replace('№', '');
- console.log('order created: ', orderNum);
- mswidget.cartWidget.order.confirmOrder({'order_num': orderNum});
- }
 //добавляем копию кнопки "Оформить заказ"
  var $submitButton = ms$('#' + ORDER_BUTTON_ID);
  var $newSubmitButton = $submitButton.clone();
@@ -120,6 +113,16 @@ mswidget.ready(function () {
  ms$('#' + MS_RADIO_ID).closest('tr').find('label[for="' + MS_RADIO_ID + '"]').append('<span id="' + MS_DESC_ID + '"></span>');
  ms$('#order-form').before('<div id="ms_errors"></div>');
  ms$('#' + HIDDEN_DESCRIPTION_ID).closest('div').hide();
+     
+     //обработка случая оформления заказа зарегистрированным пользователем
+     var interval = setInterval(function () {
+     	 var $orderNum = ms$('#cont-shop-checkout b').first();
+	 if ($orderNum.length > 0) {
+	     	clearInterval(interval);
+	 	var orderNum = parseInt($orderNum.text());
+	     	mswidget.cartWidget.order.confirmOrder({'order_num': orderNum});
+	 }
+     }, 500);
  },
  'onDeliveryChange': function (delivery) {
  var $descriptionBlock = ms$('#' + MS_DESC_ID);
