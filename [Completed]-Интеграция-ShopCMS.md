@@ -223,7 +223,7 @@ printf("<script type='text/javascript'>var order_id = ".$order_id." </script>");
 ```html
 {literal}
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-  <script src="https://multiship.ru/widget/loader?resource_id=1836&sid=1178&key=c790c93789fe5dff8ccb1b86cd6ed599"></script>  
+  <script src="https://multiship.ru/widget/loader?resource_id=XXX&sid=XXX&key=XXXXXXXXXXXXXXX"></script>  
 <script type="text/javascript">
   mswidget.ready(function(){
     mswidget.initCartWidget({
