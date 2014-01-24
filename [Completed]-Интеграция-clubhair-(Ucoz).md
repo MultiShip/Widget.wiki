@@ -119,7 +119,7 @@ mswidget.ready(function () {
      	 var $orderNum = ms$('#cont-shop-checkout b').first();
 	 if ($orderNum.length > 0) {
 	     	clearInterval(interval);
-	 	var orderNum = parseInt($orderNum.text());
+	 	var orderNum = $orderNum.text();
 	     	mswidget.cartWidget.order.confirmOrder({'order_num': orderNum});
 	 }
      }, 500);
