@@ -62,7 +62,7 @@ if(isset($msDelivery) && $msDelivery != '') // from MultiShip: описание 
 Полный скрипт виджета (используются вручную введенные габариты заказа; поле "Город" отсутствует, поэтому getCity: return false):
 ```html
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=290&sid=174&key=32fe71a71f7d981ebeb70edfe2cde9cf"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
 <script type="text/javascript">
     mswidget.ready(function(){
 	  $.noConflict(true);
@@ -85,9 +85,12 @@ if(isset($msDelivery) && $msDelivery != '') // from MultiShip: описание 
           if (delivery) {
             ms$('#ms_descr').text(mswidget.cartWidget.view.helper.getDeliveryDescription(delivery));
 			ms$('#delivery_cost').val(delivery.cost_with_rules);
+			ms$('#delivery_desc').val('Доставка MultiShip: ' + mswidget.cartWidget.view.helper.getDeliveryDescription(delivery));
             mswidget.cartWidget.close();
           } else {
             ms$('#ms_descr').text('Выберите вариант доставки')
+			ms$('#delivery_cost').val('');
+			ms$('#delivery_desc').val('');
           }
         },
 		'onLoad': function () {
@@ -143,4 +146,5 @@ if(isset($msDelivery) && $msDelivery != '') // from MultiShip: описание 
 		'runOrderCreation': function () { ms$('#submit_wrap input[type="submit"]').trigger('click') }
 	  })
     })
+  </script>
 ```
