@@ -86,11 +86,15 @@ if(isset($msDelivery) && $msDelivery != '') // from MultiShip: описание 
             ms$('#ms_descr').text(mswidget.cartWidget.view.helper.getDeliveryDescription(delivery));
 			ms$('#delivery_cost').val(delivery.cost_with_rules);
 			ms$('#delivery_desc').val('Доставка MultiShip: ' + mswidget.cartWidget.view.helper.getDeliveryDescription(delivery));
+			if (delivery.pickuppoint_id) {
+				ms$('#address').val(delivery.address);
+			}
             mswidget.cartWidget.close();
           } else {
             ms$('#ms_descr').text('Выберите вариант доставки')
 			ms$('#delivery_cost').val('');
 			ms$('#delivery_desc').val('');
+			ms$('#address').val('');
           }
         },
 		'onLoad': function () {
