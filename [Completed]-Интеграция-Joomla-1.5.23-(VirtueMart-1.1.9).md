@@ -18,16 +18,38 @@
 <input name="checkout[shipping]" value="<?=$cost?>" class="radio" type="radio" <?php if(!isset($checkout['shipping']) && $cost===0 || isset($checkout['shipping']) && $cost==$checkout['shipping']) echo $checked; ?> <?if($name == 'Доставка MultiShip:') echo 'data-mswidget-open';?>/> <?=$name?> <?if($name == 'Доставка MultiShip:') echo '<div id="ms_descr">Выберите вариант доставки</div>';?>
 ```
 
-Для передачи стоимости доставки на бэкэнд введем скрытое поле:
+Для передачи стоимости и описания доставки на бэкэнд введем скрытые поля:
 ```html
 <input id="delivery_cost" name="delivery_cost" style="display:none;" type="text"/>
+<input id="delivery_desc" name="delivery_desc" style="display:none;" type="text"/>
 ```
 
 Принимаем данные из скрытого поля:
 ```php
-if(isset($_POST['delivery_cost'])) 
+if(isset($_POST['delivery_cost']) && $_POST['delivery_cost'] != '') 
+	{
+		$checkout['shipping'] = $_POST['delivery_cost'];
+	}
+if(isset($_POST['delivery_desc']) && $_POST['delivery_desc'] != '') 
+	{
+		$msDelivery = $_POST['delivery_desc'];
+	}
+```
+
+Для отправки описания доставки в письме для юзера к коду
+```php
+if($shipping[$checkout['shipping']]) 
 {
-	$checkout['shipping'] = $_POST['delivery_cost'];
+	   $message .= "Доставка: ".$shipping[$checkout['shipping']]."\n";
+	   $message .= "--------------------------------------------------\n";
+}
+```
+добавим:
+```php
+if(isset($msDelivery) && $msDelivery != '') // from MultiShip: описание доставки
+{
+	$message .= "Доставка: ".$msDelivery."\n";
+	$message .= "--------------------------------------------------\n";
 }
 ```
 
