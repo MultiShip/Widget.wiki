@@ -164,7 +164,7 @@ if ($this->request->server['REQUEST_METHOD'] == 'POST' && !empty($this->request-
 			}
         }
         
-        if ($this->request->server['REQUEST_METHOD'] == 'POST' && isset($this->request->post['shipping_method'])) {
+if ($this->request->server['REQUEST_METHOD'] == 'POST' && isset($this->request->post['shipping_method'])) {
             $shipping = explode('.', $this->request->post['shipping_method']);
 			
             if (isset($this->data['shipping_methods'][$shipping[0]]['quote'][$shipping[1]])) {
