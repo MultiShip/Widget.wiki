@@ -7,7 +7,7 @@ URL: [http://hartmann24.ru/](http://hartmann24.ru/)
 
 ```html
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2205&sid=1441&key=933065f689343a8c3f9bf50531fd39d1"></script>  
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>  
 {% IF ORDER_STAGE_NUM=1 %}
 <script type="text/javascript">
 mswidget.ready(function () {
@@ -194,7 +194,7 @@ mswidget.ready(function () {
 ```html
 <!-- MultiShip Widget Start -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2205&sid=1441&key=933065f689343a8c3f9bf50531fd39d1"></script>  
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>  
 <script type="text/javascript">
 mswidget.ready(function () {
   mswidget.initCartWidget({
@@ -254,7 +254,7 @@ mswidget.ready(function () {
 ```html
 <!-- MultiShip -->
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2205&sid=1441&key=933065f689343a8c3f9bf50531fd39d1"></script> 
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script> 
 <script type="text/javascript">
   mswidget.ready(function () {
     mswidget.initCartWidget({
