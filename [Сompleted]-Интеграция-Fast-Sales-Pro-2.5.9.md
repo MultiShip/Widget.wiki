@@ -56,7 +56,7 @@ msProds.push({$product|@json_encode});
 ```
 
 Тут же скрипт всего виджета:
-```javascript
+```html
 {literal}
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
 <script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>   
