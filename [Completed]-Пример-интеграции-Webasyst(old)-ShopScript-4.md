@@ -12,35 +12,63 @@
 
 ```php
 {php}
+
 $productsPack = array(); //общий массив товаров в корзине (кроме кол-ва)
 $weight = 0; //вес
 $quantity = 0; //количество
 $measures = ''; //габариты
+
 $cartContent = cartGetCartContent(); //содержимое корзины (кол-во и т.д.)
+
+
+
+if(isset ($_SESSION['gids']) && !empty($_SESSION['gids']) ){
+
 foreach ($_SESSION['gids'] as $productID){
 $product = GetProduct($productID);
 
 foreach($cartContent['cart_content'] as $cartItem){
-	if($product['productID'] == $cartItem['productID'])
-	{
-		$quantity = $cartItem['quantity'];
-	}
+
+
+    if($product['productID'] == $cartItem['productID'])
+    {
+		$count_weight = $cartItem['weight'];
+        $quantity = $cartItem['quantity'];
+    }
 }
 
 foreach($product['option_values'] as $optionVal){
-	if($optionVal['name'] == 'упаковка вес кг'){
-		$weight = $optionVal['value'];
-	}
-	if($optionVal['name'] == 'упаковка габариты см'){
-		$measures = $optionVal['value'];
-	}
+    if($optionVal['name'] == 'упаковка вес кг'){
+        $weight = $optionVal['value'];
+    }
+    if($optionVal['name'] == 'упаковка габариты см'){
+        $measures = $optionVal['value'];
+    }
 }
-$weight = $weight*$quantity; //сразу считаем общий вес по одной позиции
-$productsPack[] = array('price' => $product['Price'], 'weight' => $weight, 'name' => $product['name'], 'measures' => $measures, 'quantity' => $quantity);
+$weight = $count_weight*$quantity/1000; //сразу считаем общий вес по одной позиции
+$productsPack[] = array('price' => $product['Price'], 'weight' => $weight, 
+'name' => $product['name'], 'measures' => $measures, 
+'quantity' => $quantity, 'totalPrice' => $product['Price']*$quantity);
 }
-$productsPack = json_encode($productsPack);
 $_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']['c_fields'] = $_SESSION['xPOST']['_F0F0']['forms_data']['customer_info']['_custom_fields'];
-$ms_shipping_data = json_encode($_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']);
+$ms_shipping_data = $_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address'];
+}
+
+else{
+
+foreach ($cartContent['cart_content'] as $productItem){
+	$productsPack[] = array('price' => $productItem['costUC'], 'weight' => $productItem['weight']/1000, 
+'name' => $productItem['name'], 'measures' => $measures, 
+'quantity' => $productItem['quantity'], 'totalPrice' => $productItem['costUC']*$productItem['quantity']);
+}
+$_SESSION['xPOST']['_F0F0']['forms_data']['shipping_address']['c_fields'] = $_SESSION['xPOST']['_F0F0']['forms_data']['customer_info']['_custom_fields'];
+$data_session = $_SESSION['xPOST']['_F0F0']['forms_data']['customer_info'];
+$ms_shipping_data = array('');
+}
+
+
+$ms_shipping_data = json_encode($ms_shipping_data);
+$productsPack = json_encode($productsPack);
 printf("<script type='text/javascript'>var ms_shipping_data = ".$ms_shipping_data." </script>");
 printf("<script type='text/javascript'>var ms_product = ".$productsPack." </script>");
 {/php}
