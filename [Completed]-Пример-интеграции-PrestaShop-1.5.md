@@ -179,7 +179,7 @@
 <div id="ms_errors"></div>
 ```
 
-В файле override/controllers/OrderController.php реализуем передачу необходимых данных в шаблон страницы доставки:
+В файле override/controllers/front/OrderController.php реализуем передачу необходимых данных в шаблон страницы доставки:
 ```php
 public function initContent()
 	{
