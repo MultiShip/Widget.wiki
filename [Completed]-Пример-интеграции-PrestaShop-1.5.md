@@ -179,6 +179,17 @@
 <div id="ms_errors"></div>
 ```
 
+В файле override/controllers/OrderController.php реализуем передачу необходимых данных в шаблон страницы доставки:
+```php
+public function initContent()
+	{
+		parent::initContent();
+		$this->context->smarty->assign('product_list', $this->context->cart->getProducts());
+		$this->context->smarty->assign('products_qty', $this->context->cart->nbProducts());
+		$this->context->smarty->assign('customer_email', $this->context->customer->email);
+	}
+```
+
 Для перехвата цены в файле override/classes/Cart.php добавим:
 ```php
 public function getPackageShippingCost($id_carrier = null, $use_tax = true, Country $default_country = null, $product_list = null, $id_zone = null)
