@@ -167,6 +167,7 @@
                     if (delivery) {
                         ms$('[data-mswidget-open]').closest('label').find('span')[0].nextSibling.data = mswidget.cartWidget.view.helper.getDeliveryDescription(delivery) + ') ';
                         ms$('#user_f_48').val(delivery.cost_with_rules);
+                        ms$('#delText').text('Стоимость заказа с доставкой - ' + ({PRICE_1} + delivery.cost_with_rules) + ' руб.');
                         ms$('[data-mswidget-open]').closest('label').find('span').eq(0).text(delivery.cost_with_rules);
                         mswidget.cartWidget.close();
                     } else {
