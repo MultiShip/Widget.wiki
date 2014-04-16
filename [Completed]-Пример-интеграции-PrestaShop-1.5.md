@@ -123,7 +123,7 @@
 ```html
 {literal}
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=785&sid=441&key=1d1600895fb51245ce919c3c42588cec"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
 <script type="text/javascript">
     mswidget.ready(function(){
 		function getCookie (c_name) {
