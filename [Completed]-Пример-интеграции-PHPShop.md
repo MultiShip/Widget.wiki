@@ -152,7 +152,7 @@ function UpdateDelivery(xid, ms_cost) {
 }
 ```
 
-В файле /ajax/delivery.php принимаем стоимость доставки, отправленную js-функцией, указанной выше:
+В файле phpshop/ajax/delivery.php принимаем стоимость доставки, отправленную js-функцией, указанной выше:
 ```php
 if($_REQUEST['ms_cost'] != null) $GetDeliveryPrice = $_REQUEST['ms_cost'];
 ```
