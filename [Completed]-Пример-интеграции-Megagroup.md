@@ -8,7 +8,7 @@
 {literal}
 <script type="text/javascript">var ms_cart = {/literal}{$products|@json_encode}{literal}</script>
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2896&sid=2108&key=b46f8cdac86344ac0a089ab9dbedc850"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
 <script type="text/javascript">
   mswidget.ready(function(){
     mswidget.initCartWidget({
@@ -50,7 +50,7 @@
 <div id="mswidget" class="ms-widget-modal"></div>
 {literal}
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2896&sid=2108&key=b46f8cdac86344ac0a089ab9dbedc850"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=...&sid=...&key=..."></script>
 <script type="text/javascript">
   mswidget.ready(function(){
     mswidget.initCartWidget({
