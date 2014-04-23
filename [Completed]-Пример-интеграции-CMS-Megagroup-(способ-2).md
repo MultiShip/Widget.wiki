@@ -79,7 +79,7 @@ var ms_ship = JSON.parse(ms_var);
    
 {literal}
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-  <script src="https://multiship.ru/widget/loader?resource_id=2953&sid=1975&key=6fa1180a946ffd99cc6f219663c6b5ac"></script> 
+  <script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXX"></script> 
         <script type="text/javascript">
 
 $(document).ready(function(){
@@ -196,7 +196,7 @@ function getTotalParams(){
 
 ```html
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2953&sid=1975&key=6fa1180a946ffd99cc6f219663c6b5ac"></script> 
+<script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
 <script>
 $(document).ready(function(){
 $('#user_note').val(localStorage.ms_delivery);
@@ -259,7 +259,7 @@ var ms_number = JSON.parse(ms_number);
 </script>
 
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
-<script src="https://multiship.ru/widget/loader?resource_id=2953&sid=1975&key=6fa1180a946ffd99cc6f219663c6b5ac"></script> 
+<script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
 
 <script type="text/javascript">
 $(document).ready(function(){
