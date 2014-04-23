@@ -7,13 +7,13 @@
 
 Далее, необходимо перейти в раздел Настройки - Шаблоны и открыть шаблон shop.tpl (необходимо проверить что это именно нужный шаблон)
 
-1. Ищем участок кода, который содержит переменную с товарами
+## 1. Ищем участок кода, который содержит переменную с товарами
 
 ```php
 {elseif $mode == 'cart'}
 ```
 
-вставляем код
+**вставляем код**
 
 ```html
 {assign var=ms_shops value=$products|@json_encode}
@@ -48,14 +48,14 @@ localStorage.setItem('ms', JSON.stringify(ms_object));
 {/literal}
 ```
 
-2. Далее, задействуем участок кода с формой способов доставки
+## 2. Далее, задействуем участок кода с формой способов доставки
 
 ```php
 {elseif $mode == 'order'}
         {if $step == 'delivery'}
 ```
 
-добавляем код
+**добавляем код**
 
 ```html
  <div class="shop-cart-button" style="margin-top: 42px;">
@@ -182,6 +182,118 @@ function getTotalParams(){
       })
     })
   </script>
+{/literal}
+```
+
+## 3. Далее, задействуем участок кода с формой данных покупателя
+
+
+```php
+{elseif $step == 'order'}
+```
+
+**добавляем код**
+
+```html
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=2953&sid=1975&key=6fa1180a946ffd99cc6f219663c6b5ac"></script> 
+<script>
+$(document).ready(function(){
+$('#user_note').val(localStorage.ms_delivery);
+$('.shop-cart-order').not('#ms_button').hide();
+$('#user_note').hide();
+$("label[for=user_note]").hide();
+});
+</script>
+        <script type="text/javascript">
+     mswidget.ready(function(){
+
+    function getNameSurname(){
+    var ns_obj = {};
+    
+    var all_cut = ms$('#user_fio').val().split(' ');
+    ns_obj = {'name': all_cut[1], 'surname': all_cut[0]};
+    return ns_obj;    
+}
+
+      mswidget.initCartWidget({
+        'createOrderFlag': function () { return true; },
+        'order': {
+          'recipient_last_name': function () { return getNameSurname().surname; },
+          'recipient_first_name': function () { return getNameSurname().name; },
+          'recipient_phone': function () { return ms$('#user_phone').val(); },
+          'recipient_email': function () { return ms$('#user_email').val(); },          
+        },
+        'errorsEl': 'ms_errors',
+        'validateDelivery': false,
+        'runOrderCreation': function () { document.getElementById('order-form').submit(); }
+      })
+    })
+</script>
+
+{/literal}
+
+
+<div class="shop-cart-button" style="margin-top: 42px;">
+            <a style="cursor:pointer;" id="ms_button" class="shop-cart-order" data-mswidget-createorder>Оформить заказ »</a>
+        </div>
+```
+
+## 4. Завершающая страница, успешный заказ
+
+```php
+ {elseif $step == 'payment'} //на сайте отсутствовали способы оплаты (0_o)
+```
+
+**добавляем код**
+
+```html
+{assign var=ms_numb value=$order|@json_encode}
+
+{literal}
+
+<script>
+var ms_number = '{/literal}{$ms_numb}{literal}';
+var ms_number = JSON.parse(ms_number);
+</script>
+
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=2953&sid=1975&key=6fa1180a946ffd99cc6f219663c6b5ac"></script> 
+
+<script type="text/javascript">
+$(document).ready(function(){
+    $(".shop2-order-completed div:contains('Доставка') strong").text(localStorage.cost_with_rules + ' руб.');
+    var final_del = parseInt(localStorage.cost_with_rules);
+    var final_cost = parseInt(ms_number.total);
+
+    var super_final = (final_del) + (final_cost);
+
+    $(".shop2-order-completed div:contains('Сумма к оплате') strong").text(super_final + ' руб.');
+
+});
+
+    mswidget.ready(function(){
+      mswidget.initCartWidget({
+        //завершение загрузки корзинного виджета
+        'onLoad': function () {
+          //подтверждаем заказ, и передаем любые данные со страницы успешного оформления, если нужно
+          //в данном случае, номер заказа (чтобы номер заказа в CMS и в MultiShip совпадал)
+          mswidget.cartWidget.order.confirmOrder({'order_num': ms_number.order_id})
+              .done(function (data) {
+                if (data.status == 'ok') {
+                  console.log('Заказ создан успешно. ', data);
+                  localStorage.ms = '';
+                } else {
+                  //при правильной интеграции, на этом этапе ошибки быть не должно, так как вся валидация
+                  //происходит на этапе вызова createOrder, и здесь в cookie уже валидные данные
+                  console.log('При создании заказа были ошибки.', data)
+                }
+              });
+        }
+      })
+    })
+  </script>
+
 {/literal}
 ```
 
