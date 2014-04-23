@@ -186,7 +186,7 @@ function getTotalParams(){
 ```
 
 ### 3. Далее, задействуем участок кода с формой данных покупателя
-
+![](http://i.imgur.com/vFOkRin.png)
 
 ```php
 {elseif $step == 'order'}
@@ -240,6 +240,7 @@ $("label[for=user_note]").hide();
 ```
 
 ### 4. Завершающая страница, успешный заказ
+![](http://i.imgur.com/v9zE2vY.png)
 
 ```php
  {elseif $step == 'payment'} //на сайте отсутствовали способы оплаты (0_o)
@@ -296,4 +297,3 @@ $(document).ready(function(){
 
 {/literal}
 ```
-
