@@ -8,7 +8,7 @@
 Далее, необходимо перейти в раздел Настройки - Шаблоны и открыть шаблон shop.tpl (необходимо проверить что это именно нужный шаблон)
 
 ### 1. Ищем участок кода, который содержит переменную с товарами
-
+![](http://i.imgur.com/1HooysO.png)
 ```php
 {elseif $mode == 'cart'}
 ```
@@ -49,7 +49,7 @@ localStorage.setItem('ms', JSON.stringify(ms_object));
 ```
 
 ### 2. Далее, задействуем участок кода с формой способов доставки
-
+![](http://i.imgur.com/MNHf4i7.png)
 ```php
 {elseif $mode == 'order'}
         {if $step == 'delivery'}
@@ -296,5 +296,4 @@ $(document).ready(function(){
 
 {/literal}
 ```
-
 
