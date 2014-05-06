@@ -213,3 +213,38 @@ if ($shipping[0] == 'multiship' && !empty($_POST['ms_delivery_cost'])){
 ```
 
 теперь и по почте и в самой ЦМС стоимость доставки будет везде указана.
+
+
+
+### 5. Завершающий этап - страница успешного оформления заказа
+директория: /www/catalog/view/theme/site_template/template/common
+файл: success.tpl
+
+```html
+
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=5118&sid=3462&key=95a26d45848a679b51737a1cae78363e"></script> 
+                 <script type="text/javascript">
+    mswidget.ready(function(){
+	var order_num = ms$(".col-main p:contains('Номер')").text().replace(/[^\d.]/g, "");
+      mswidget.initCartWidget({
+        //завершение загрузки корзинного виджета
+        'onLoad': function () {
+          //подтверждаем заказ, и передаем любые данные со страницы успешного оформления, если нужно
+          //в данном случае, номер заказа (чтобы номер заказа в CMS и в MultiShip совпадал)
+          mswidget.cartWidget.order.confirmOrder({'order_num': order_num})
+              .done(function (data) {
+                if (data.status == 'ok') {
+                  console.log('Заказ создан успешно. ', data)
+                } else {
+                  //при правильной интеграции, на этом этапе ошибки быть не должно, так как вся валидация
+                  //происходит на этапе вызова createOrder, и здесь в cookie уже валидные данные
+                  console.log('При создании заказа были ошибки.', data)
+                }
+              });
+        }
+      })
+    })
+  </script>
+
+```
