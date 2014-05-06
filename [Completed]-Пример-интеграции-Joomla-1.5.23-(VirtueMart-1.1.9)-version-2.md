@@ -282,7 +282,7 @@ print("<script type='text/javascript'>var cost_title = ".$cost_title." </script>
   </script>
 ```
 
-3. 
+## 3. 
 Учтем способ оплаты, который находится на следующем шаге оформления заказа
 файл: get_payment_method.tpl.php
 директория: /www/site.ru/components/com_virtuemart/themes/default/templates/checkout
