@@ -281,3 +281,84 @@ print("<script type='text/javascript'>var cost_title = ".$cost_title." </script>
     })
   </script>
 ```
+
+3. 
+Учтем способ оплаты, который находится на следующем шаге оформления заказа
+файл: get_payment_method.tpl.php
+директория: /www/site.ru/components/com_virtuemart/themes/default/templates/checkout
+
+```html
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
+
+ <div id="ms_errors" ></div>
+ 
+ <script type="text/javascript">
+    mswidget.ready(function(){
+	
+	ms$(".sectiontableentry1:contains('Стоимость')").hide();
+	
+      mswidget.initCartWidget({
+
+        'createOrderFlag': function () { return true },
+		'validateDelivery': false,
+
+        //необходимые для создания заказа поля
+        //возможно указывать и другие поля, см. объект Order в MultiShip SDK
+        'order': {
+          'order_payment_method': function () {
+            var CASH = 1,
+                PREPAID = 3;
+            var orderPaymentMethod;
+            if (ms$("input[name=payment_method_id]").last().is(':checked')) {
+              orderPaymentMethod = PREPAID;
+            } else {
+              orderPaymentMethod = CASH;
+            }
+            return orderPaymentMethod
+          },
+        },
+		'errorsEl': 'ms_errors',
+        'runOrderCreation': function () { ms$('form[name=adminForm]').submit() }
+      })
+    })
+  </script>
+ 
+```
+
+## 4.
+Завершающий этап оформления заказа.
+файл: checkout.thankyou.tpl.php
+директория: /www/site.ru/components/com_virtuemart/themes/default/templates/pages
+
+```php
+$order_id = json_encode(rand(1000, 100000)); 
+print("<script type='text/javascript'>var ms_order = ".$order_id." </script>");
+```
+
+```html
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+<script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
+ <script type="text/javascript">
+    mswidget.ready(function(){
+      mswidget.initCartWidget({
+        //завершение загрузки корзинного виджета
+        'onLoad': function () {
+          //подтверждаем заказ, и передаем любые данные со страницы успешного оформления, если нужно
+          //в данном случае, номер заказа (чтобы номер заказа в CMS и в MultiShip совпадал)
+          mswidget.cartWidget.order.confirmOrder({'order_num': ms_order})
+              .done(function (data) {
+                if (data.status == 'ok') {
+                  console.log('Заказ создан успешно. ', data)
+                } else {
+                  //при правильной интеграции, на этом этапе ошибки быть не должно, так как вся валидация
+                  //происходит на этапе вызова createOrder, и здесь в cookie уже валидные данные
+                  console.log('При создании заказа были ошибки.', data)
+                }
+              });
+        }
+      })
+    })
+  </script>
+```
+
