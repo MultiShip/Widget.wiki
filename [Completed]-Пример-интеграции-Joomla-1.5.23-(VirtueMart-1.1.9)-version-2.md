@@ -5,6 +5,7 @@
 2. Создать новый тариф доставки, прикрепив к нему новую доставку (внимание! для РФ необходимо указать индекс шестизначный от 000000 до 999999). Если, при оформлении заказа и выборе нового варианта доставки возникает системная ошибка, значит необходимо исправлять тариф.
 
 ### Добавлен код:
+## 1. 
 /www/site.ru/administrator/components/com_virtuemart/html файл checkout.index.php 
 добавляем подключение своего шаблона, который будет называться multiship_widget.tpl.php
 находим и добавляем:
@@ -78,7 +79,8 @@ else {
     $payment_method_id = vmGet( $_REQUEST, 'payment_method_id');
 ```
 
-2. Теперь, собственно, сам шаблон виджета multiship_widget.tpl.php
+## 2. 
+Теперь, собственно, сам шаблон виджета multiship_widget.tpl.php (необходимо положить его в /www/site.ru/components/com_virtuemart/themes/default/templates/checkout)
 
 ```php
 
@@ -279,4 +281,3 @@ print("<script type='text/javascript'>var cost_title = ".$cost_title." </script>
     })
   </script>
 ```
-
