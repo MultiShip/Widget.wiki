@@ -78,5 +78,205 @@ else {
     $payment_method_id = vmGet( $_REQUEST, 'payment_method_id');
 ```
 
+2. Теперь, собственно, сам шаблон виджета multiship_widget.tpl.php
 
+```php
+
+if( !defined( '_VALID_MOS' ) && !defined( '_JEXEC' ) ) die( 'Direct Access to '.basename(__FILE__).' is not allowed.' ); 
+
+
+$ms_cart = json_encode($_SESSION['cart']);
+
+$ms_products = json_encode($GLOBALS['product_info']);
+
+//Забрать данные о юзере (адрес доставки можно найти только тут)
+require_once( CLASSPATH . 'ps_user.php' );
+$ms_user = new ps_user();
+
+//Находим данные по id
+$my_user = $ms_user->getUserInfo($_REQUEST['user_id']);
+
+$shipping_data = array();
+
+//Проходимся по адресам и забираем активный
+if($my_user->record){
+	foreach ($my_user->record as  $item)
+	{
+		if( $_REQUEST['ship_to_info_id'] == $item->user_info_id){
+			$shipping_data[] = $item;
+		}
+	}
+}
+
+$shipping_data = json_encode($shipping_data);
+
+//Данные об адресе и клиенте
+print("<script type='text/javascript'> var ms_shipping_data = ".$shipping_data." </script>");
+
+//Данные о товарах
+print("<script type='text/javascript'>var ms_products = ".$ms_products." </script>");
+
+//Данные о корзине (некоторые данные о товарах)
+print("<script type='text/javascript'>var ms_cart = ".$ms_cart." </script>");
+
+$rub_title = 'руб.';
+
+$rub_title = iconv('windows-1251', 'UTF-8', $rub_title);
+
+$rub_title = json_encode($rub_title);
+print("<script type='text/javascript'>var rub_title = ".$rub_title." </script>");
+
+$cost_title = 'Стоимость';
+
+$cost_title = iconv('windows-1251', 'UTF-8', $cost_title);
+
+$cost_title = json_encode($cost_title);
+print("<script type='text/javascript'>var cost_title = ".$cost_title." </script>");
+
+```
+
+```html
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
+ <script src="https://multiship.ru/widget/loader?resource_id=XXXX&sid=XXXX&key=XXXXXXXXXXXXXXXXXXXXXXXXX"></script> 
+ 
+<div id="mswidget" class="ms-widget-modal"></div>
+<div id="ms_errors" ></div>
+
+ <script type="text/javascript">
+    mswidget.ready(function(){
+	
+	ms$(".sectiontableentry1:contains('"+cost_title+"')").hide();
+	
+		
+	function formArray(){
+        var weight = cost = quantity = 0;
+		
+		var msNewArray = [];
+		
+		ms$.each(ms_cart, function(key, value){		
+		var newVar = [];
+			if( typeof ms_products[value.product_id] != 'undefined'){
+				newVar.product_name = ms_products[value.product_id].product_name;
+				newVar.price = ms_products[value.product_id].price.product_price;
+				newVar.weight = ms_products[value.product_id].weight;
+				newVar.quantity = value.quantity;
+				
+				msNewArray.push(newVar);
+			}
+		});
+		return msNewArray;
+    }
+	
+	function getParams(){
+		var totalParams = {};	
+		var weight = cost = quantity = 0;
+		ms$.each(formArray(), function(k, v){
+			v.price = (v.price)*(v.quantity);
+			weight += parseFloat(v.weight);
+			cost += parseInt(v.price);
+			quantity += parseInt(v.quantity);
+		});
+		totalParams = {'weight':weight, 'cost':cost, 'quantity':quantity};
+		console.log(totalParams);
+		return totalParams;
+	}
+	
+	ms$('#shipping_rate_id_ss_15').attr('data-mswidget-open', '');
+	ms$('h4').after('<div style="color: red; font-size: 15px;" id="delivery_description"></div>');
+	ms$(".sectiontableentry2:has(input#shipping_rate_id_ss_15) td:contains('0')").attr('ms_data_cost', 'cost');
+
+      mswidget.initCartWidget({
+
+        //получить указанный пользователем город
+         'getCity': function () {
+          var city = ms_shipping_data[0].city;
+          if (city) {
+            return {value: ms_shipping_data[0].city};
+          } else {
+            return false;
+          }
+        },
+
+        //id элемента-контейнера
+        'el': 'mswidget',
+
+        //общее количество товаров в корзине
+        'totalItemsQuantity': function () { return getParams().quantity; },
+
+        //общий вес товаров в корзине
+        'weight': function () { return getParams().weight; },
+
+        //общая стоимость товаров в корзине
+        'cost': function () { return getParams().cost; },
+
+        //обработка смены варианта доставки
+        'onDeliveryChange': function (delivery) {
+          //если выбран вариант доставки, выводим его описание и закрываем виджет, иначе произошел сброс варианта,
+          //очищаем описание
+          if (delivery) {
+			ms$('td[ms_data_cost]').text(delivery.cost_with_rules+' '+rub_title).css('color', 'red');
+            ms$('#delivery_description').text(' '+mswidget.cartWidget.view.helper.getDeliveryDescription(delivery));
+			ms$('#shipping_rate_id_ss_15').prop('checked', true);
+			ms$('#ms_input').val(delivery.cost_with_rules);
+			
+            mswidget.cartWidget.close();
+          } else {
+            ms$('#delivery_description').text('')
+          }
+        },
+
+        //завершение загрузки корзинного виджета
+        'onLoad': function () {
+          //при клике на радиокнопку, если это не радиокнопка "Доставка Multiship", сбрасываем выбранную доставку
+          //в виджете
+          ms$(document).on('click', 'input:radio[name="shipping_rate_id"]', function () {
+            if (ms$(this).not('#shipping_rate_id_ss_15')) {
+              mswidget.cartWidget.setDeliveryVariant(null);
+            }
+          });
+        },
+
+        //снятие выбора с варианта доставки Multiship (настроенного в CMS)
+        'unSelectMsVariant': function () { ms$('#shipping_rate_id_ss_15').prop('checked', false) },
+
+        //создавать заказ в cookie для его последующего создания в MultiShip только если выбрана доставка MultiShip
+        'createOrderFlag': function () { return ms$('#shipping_rate_id_ss_15').is(':checked') },
+
+        //необходимые для создания заказа поля
+        //возможно указывать и другие поля, см. объект Order в MultiShip SDK
+        'order': {
+          //имя, фамилия, телефон, улица, дом, индекс
+          'recipient_first_name': function () { return ms_shipping_data[0].first_name; },
+          'recipient_last_name': function () { return ms_shipping_data[0].last_name; },
+          'recipient_phone': function () { return ms_shipping_data[0].phone_2; },
+		  'recipient_comment': function () { return ms_shipping_data[0].address_1; },
+		  'recipient_email': function () { return ms_shipping_data[0].user_email; },
+		  'deliverypoint_index': function () { return ms_shipping_data[0].zip; },
+          
+          //товарные позиции в заказе (возможные )
+          //возможно указывать и другие поля, см. объект OrderItem в MultiShip SDK
+          'order_items': function () {
+          var items = [];
+          ms$.each(formArray(), function(key, value){
+            items.push({
+            'orderitem_name': value.product_name,
+            'orderitem_quantity': value.quantity,
+            'orderitem_cost': value.price
+          });
+         })       
+          return items;
+          }
+        },
+
+        //id элемента для вывода ошибок валидации. Вместо него можно указать параметр onValidationEnd, для кастомизации
+        //вывода ошибок
+        'errorsEl': 'ms_errors',
+
+        //запустить сабмит формы, когда валидация успешно прошла и заказ создан в cookie,
+        //либо если createOrderFlag вернул false
+        'runOrderCreation': function () { ms$('form[name=adminForm]').submit() }
+      })
+    })
+  </script>
+```
 
