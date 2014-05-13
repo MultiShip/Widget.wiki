@@ -122,11 +122,6 @@ HTML:
         //id элемента-контейнера
         'el': 'mswidget',
 
-        //габариты 1 единицы усредненного товара
-        'length': 10,
-        'width': 10,
-        'height': 10,
-
         //общее количество товаров в корзине
         'totalItemsQuantity': function () { return cart.quantity },
 
