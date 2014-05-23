@@ -13,7 +13,6 @@
 
 ```php
 
-{php}
 <?php 
 
 if (isset($_GET) && isset($_GET['q']) && strpos($_GET['q'],'/'))
@@ -358,8 +357,6 @@ return totalObject;
 
 ```php
 
-{php}
-
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'complete')
 // 3 часть виджета(успешное создание)
 {
@@ -397,8 +394,6 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
 5.В файл /themes/текущая тема/tpl/page.tpl.php добавляем следующий код, чтобы вывести информацию о доставке на странице /checkout/номер_заказа/review:
 
 ```php
-
-{php}
 
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'review')
 // страница rewiew
