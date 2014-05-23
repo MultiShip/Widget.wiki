@@ -10,6 +10,7 @@
 2.В файл /themes/текущая тема/tpl/page.tpl.php добавляем код первой части виджета:
 
 Перед кодом виджета указываем php - условие чтобы он выводился на странице /checkout/номер_заказа
+
 ```php
 {php}
 <?php 
@@ -179,6 +180,7 @@ function getWeight(){
 Перед кодом виджета указываем php - условие чтобы он выводился на странице /checkout/номер_заказа/shipping
 
 ```php
+
 {php}
 
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'shipping')
@@ -346,6 +348,7 @@ return totalObject;
   </script>
 <?php
 }
+
 ```
 
 4.В файл /themes/текущая тема/tpl/page.tpl.php добавляем код виджета, для страницы успешного создания заказа:
@@ -353,6 +356,7 @@ return totalObject;
 Перед кодом виджета указываем php - условие чтобы он выводился на странице /checkout/номер_заказа/complete
 
 ```php
+
 {php}
 
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'complete')
@@ -392,6 +396,7 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
 5.В файл /themes/текущая тема/tpl/page.tpl.php добавляем следующий код, чтобы вывести информацию о доставке на странице /checkout/номер_заказа/review:
 
 ```php
+
 {php}
 
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'review')
