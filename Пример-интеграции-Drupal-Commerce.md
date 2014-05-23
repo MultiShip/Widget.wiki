@@ -193,6 +193,8 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
 {
 print_r($_SESSION);
 ?>
+```
+```html
 
 <div id="mswidget" class="ms-widget-modal"></div>
 
@@ -352,6 +354,10 @@ return totalObject;
       })
     })
   </script>
+
+```
+```php
+
 <?php
 }
 
@@ -367,6 +373,8 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
 // 3 часть виджета(успешное создание)
 {
 ?>
+```
+```html
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
   <script src="https://multiship.ru/widget/loader?resource_id=7104&sid=5036&key=d0060439440213fe20e2492eb82c81df"></script> 
 
@@ -391,6 +399,8 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
       })
     })
   </script>
+```
+```php
 
 <?php
 }
@@ -405,6 +415,8 @@ if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && 
 // страница rewiew
 {
 ?>
+```
+```html
 
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoQuery&lang=ru-RU"></script>
   <script src="https://multiship.ru/widget/loader?resource_id=7104&sid=5036&key=d0060439440213fe20e2492eb82c81df"></script> 
@@ -415,6 +427,8 @@ var delivery = JSON.parse(localStorage.ms_delivery);
 ms$("tr:contains('доставке')").after(delivery);
 });
 </script>
+```
+```php
 <?php
 }
 
