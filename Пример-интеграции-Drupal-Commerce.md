@@ -186,16 +186,54 @@ function getWeight(){
 Перед кодом виджета указываем php - условие чтобы он выводился на странице /checkout/номер_заказа/shipping
 
 ```php
-
-{php}
-
+<?php
+}
+// Условие вывода 2 части виджета
 if (isset($splitGet[0]) && $splitGet[0] == 'checkout' && isset($splitGet[2]) && $splitGet[2] == 'shipping')
 {
-print_r($_SESSION);
+
+	//Берем продукты из БД. 
+	
+if (isset($_SESSION['commerce_cart_orders']) && isset($_SESSION['commerce_cart_orders'][0]) 
+	&& !empty($_SESSION['commerce_cart_orders'][0]))
+{
+
+
+	$product_ids = db_query("SELECT p.commerce_product_product_id 
+   FROM {commerce_line_item} li 
+   JOIN {field_data_commerce_product} p ON (p.entity_id = li.line_item_id) 
+   WHERE li.order_id =".$_SESSION['commerce_cart_orders'][0]." AND li.type = 'product'")->fetchCol();
+   
+   
+   $weight = 0;
+   $prodArray = array();
+   $weightArray = array();
+   $weightArrayEncode = array();
+
+   foreach($product_ids as $id){
+		$prodArray[] =  commerce_product_load($id);
+   }
+   foreach($prodArray as $item){
+		if(isset($item->field_weight) && isset($item->field_weight['und'])){
+			foreach ($item->field_weight['und'] as $itemWeight){
+
+			if (isset($itemWeight['weight']) && !empty($itemWeight['weight']))
+				{
+				$weightArray[] = array('p_weight' => $itemWeight['weight'], 'p_id' => $item->product_id); 
+				}
+			}
+		}
+   }
+  
+  $weightArrayEncode = json_encode($weightArray);
+
+  printf("<script type='text/javascript'>var ms_weight = ".$weightArrayEncode." </script>");
+
+}
+
 ?>
 ```
 ```html
-
 <div id="mswidget" class="ms-widget-modal"></div>
 
 
@@ -219,50 +257,55 @@ function getAllProducts(){
  var totalData = [];
  var beforeArray = [];
  var text;
+ 
+
  arrayDOM.each(function() {
  
-    var name = ms$(this).find('td.name').text();
+ var name = ms$(this).find('td.name').text();
  var quantity = ms$(this).find('td.quantity').text().replace(/[^\d]/g, "");
  var price = ms$(this).find('td.total').text().replace(/[^\d]/g, "");
+
+ beforeArray = 
+ {'name': name, 'quantity': quantity, 'price': price};
  
- beforeArray = [
- {'name': name, 'quantity': quantity, 'price': price}
- ] ;
-  
  totalData.push(beforeArray);
 
  });
+ 
 
  return totalData;
 
 }
 
-
-function getTotal(){
-var func = getAllProducts();
-var totalObject = {};
-var totalQuantity = totalWeight = totalPrice= 0;
-
-
-ms$.each(func,function(key,value){
-var objectsAll = value;
-ms$.each(objectsAll,function(ind,val){
-totalQuantity += parseInt(val.quantity);
-totalPrice += parseFloat(val.price)*parseInt(val.quantity);
+//Массив содержащий дополнительные параметры
+function withWeight(){
+var newArray = getAllProducts();
+ms$.each(newArray, function(k,v){
+	newArray[k] = ms$.extend(v, ms_weight[k]);
 });
-
-});
-
-totalObject = {'quantity':totalQuantity, 'price':totalPrice}
-
-return totalObject;
+return newArray;
 
 }
 
 
 
+function getTotal(){
+var func = withWeight();
+var totalObject = {};
+var totalQuantity = totalWeight = totalPrice= 0;
+var weight = 0;
+console.log(func);
+ms$.each(func,function(key,value){
+	totalQuantity += parseInt(value.quantity);
+	totalPrice += parseFloat(value.price);
+	weight = parseInt(value.p_weight);
+	totalWeight += weight*value.quantity;
+});
 
+totalObject = {'quantity':totalQuantity, 'price':totalPrice, 'weight': totalWeight/1000}
+return totalObject;
 
+}
 
  ms$(".form-type-radio:contains('Доставка MultiShip')").attr('data-mswidget-open', '');
 
@@ -289,7 +332,7 @@ return totalObject;
         'totalItemsQuantity': function () { return getTotal().quantity },
 
         //общий вес товаров в корзине
-        'weight': function () { return 1 },
+        'weight': function () { return getTotal().weight },
 		
 		//Виджет требует параметр ORDER, но так как ордер уже заполнел в куки - передаем пустой массив
 		'order' : {},
@@ -297,11 +340,7 @@ return totalObject;
         //общая стоимость товаров в корзине
         'cost': function () { return getTotal().price },
 
-        //габариты и количество по каждому товару в корзине
-        'itemsDimensions': function () {return [
-          [10,15,10,2],
-          [20,15,5,1]
-        ]},
+        
 
        
         //обработка смены варианта доставки
@@ -354,15 +393,9 @@ return totalObject;
       })
     })
   </script>
-
-```
-```php
-
 <?php
 }
-
 ```
-
 4.В файл /themes/текущая тема/tpl/page.tpl.php добавляем код виджета, для страницы успешного создания заказа:
 
 Перед кодом виджета указываем php - условие чтобы он выводился на странице /checkout/номер_заказа/complete
