@@ -393,6 +393,8 @@ return totalObject;
       })
     })
   </script>
+```
+```php
 <?php
 }
 ```
