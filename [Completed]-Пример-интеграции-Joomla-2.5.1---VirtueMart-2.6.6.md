@@ -1,4 +1,4 @@
-**cms**: Joomla 2.5.1 + VirtueMart 2.6.6
+## **cms**: Joomla 2.5.1 + VirtueMart 2.6.6
 
 ### 1. Создание в админ панели способа доставки "Доставка MultiShip"
 ![](http://i.imgur.com/GM7bh1q.png)
@@ -6,6 +6,7 @@
 
 ### 2. Произведение редактирования шаблона корзины VirtueMart
 **/components/com_virtuemart/views/cart/tmpl/default.php**
+
 **а)**_Собираем нужную информацию_
 ```php
 {php}
