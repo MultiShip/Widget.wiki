@@ -104,3 +104,7 @@
 ### Insales.
 Приложения -> Установленные -> MultiShip (нажать на иконку удаления)
 ![](http://i.imgur.com/ACohjlH.png)
+
+### WebAsyst ShopScript 5.
+Магазин -> Настройки -> Доставка -> Доставка MultiShip, снять галочку Включено (Enabled), сохранить
+![](http://i.imgur.com/TZ2QYKi.png)
