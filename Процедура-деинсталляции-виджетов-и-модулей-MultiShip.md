@@ -20,3 +20,26 @@
 ## 2. Информационные виджеты
 Информационные виджеты деактивируются только в файла-шаблонах страниц, на которых они расположены. 
 Для деактивации виджетов в insales можно воспользоваться [инструкцией](http://support.multiship.ru/hc/ru/articles/200163547-%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F-%D0%BF%D0%BE-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B5-%D0%B2%D0%B8%D0%B4%D0%B6%D0%B5%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B5-InSales)
+Закомментировать виджет можно поставив спецсимволы в начале и в конце блока кода виджета:
+Было
+
+```html
+
+<meta name="msWidgetData" id="d7ed9208e6d48c7d25ee11e8138c6a9" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="d7d30e55ce1d220e2c678501d6a4bb" data-resource_id="---" data-resource_key="--------------------------" data-method_key="--------------------------------------"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
+<script src="https://multiship.yandex-team.ru/widget/widgetJsLoader?dataTagID=d7ed9208e6d48c7d25ee11e8138c6a9" charset="utf-8"></script>
+<msw id="-------------------------" class="ms-widget-container"></msw>
+
+```
+
+Стало
+
+```html
+
+**<!--** <meta name="msWidgetData" id="d7ed9208e6d48c7d25ee11e8138c6a9" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="d7d30e55ce1d220e2c678501d6a4bb" data-resource_id="---" data-resource_key="--------------------------" data-method_key="--------------------------------------"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
+<script src="https://multiship.yandex-team.ru/widget/widgetJsLoader?dataTagID=d7ed9208e6d48c7d25ee11e8138c6a9" charset="utf-8"></script>
+<msw id="-------------------------" class="ms-widget-container"></msw>
+
+**-->**
+
+```
+
