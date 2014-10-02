@@ -25,9 +25,9 @@
 
 ```html
 
-<meta name="msWidgetData" id="d7ed9208e6d48c7d25ee11e8138c6a9" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="d7d30e55ce1d220e2c678501d6a4bb" data-resource_id="---" data-resource_key="--------------------------" data-method_key="--------------------------------------"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
-<script src="https://multiship.yandex-team.ru/widget/widgetJsLoader?dataTagID=d7ed9208e6d48c7d25ee11e8138c6a9" charset="utf-8"></script>
-<msw id="-------------------------" class="ms-widget-container"></msw>
+<meta name="msWidgetData" id="---" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="d7d30e55ce1d220e2c678501d6a4bb" data-resource_id="---" data-resource_key="---" data-method_key="---"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
+<script src="https://multiship.ru/---" charset="utf-8"></script>
+<msw id="---" class="ms-widget-container"></msw>
 
 ```
 
@@ -35,11 +35,9 @@
 
 ```html
 
-**<!--** <meta name="msWidgetData" id="d7ed9208e6d48c7d25ee11e8138c6a9" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="d7d30e55ce1d220e2c678501d6a4bb" data-resource_id="---" data-resource_key="--------------------------" data-method_key="--------------------------------------"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
-<script src="https://multiship.yandex-team.ru/widget/widgetJsLoader?dataTagID=d7ed9208e6d48c7d25ee11e8138c6a9" charset="utf-8"></script>
-<msw id="-------------------------" class="ms-widget-container"></msw>
-
-**-->**
+<!-- <meta name="msWidgetData" id="---" content="" data-sender_id="---" data-weight="2" data-cost="0" data-height="15" data-length="20" data-width="30" data-city_from="Москва" data-css_name="1392190538" data-tpl_name="1392190538" data-container_tag_id="c9ca4ccb3186988a630d681989569" data-resource_id="---" data-resource_key="----" data-method_key="---"></meta><!--[if lt IE 9]><script>document.createElement("msw");</script><![endif]-->
+<!-- <script src="https://multiship.ru/---" charset="utf-8"></script> -->
+<!-- <msw id="---" class="ms-widget-container"></msw> -->
 
 ```
 
