@@ -32,6 +32,33 @@
 
 и весь блок кода начинающийся от  mswidget.ready(function(){ в файле шаблона, который отвечает за отображение страницы корзины (прим. checkout.php, checkout.html)
 
+Было
+
+```html
+<script type="text/javascript">
+    mswidget.ready(function(){
+      mswidget.initCartWidget({
+        //код виджета
+      })
+    })
+</script>
+
+```
+
+Стало
+
+```html
+<!--<script type="text/javascript">
+    mswidget.ready(function(){
+      mswidget.initCartWidget({
+        //код виджета
+      })
+    })
+</script>-->
+
+```
+
+
 ## 2. Информационные виджеты
 Информационные виджеты деактивируются только в файла-шаблонах страниц, на которых они расположены. 
 Для деактивации виджетов в insales можно воспользоваться [инструкцией](http://support.multiship.ru/hc/ru/articles/200163547-%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F-%D0%BF%D0%BE-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B5-%D0%B2%D0%B8%D0%B4%D0%B6%D0%B5%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B5-InSales)
