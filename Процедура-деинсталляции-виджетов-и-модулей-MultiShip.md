@@ -100,3 +100,7 @@
 ### Magento. 
 Система -> Конфигурация -> Методы доставки -> Multiship, жмем "Отключиться"
 ![](http://i.imgur.com/irJPbxs.png)
+
+### Insales.
+Приложения -> Установленные -> MultiShip (нажать на иконку удаления)
+![](http://i.imgur.com/ACohjlH.png)
