@@ -10,7 +10,6 @@
 <fieldset>
       <legend>Доставка</legend>
       <div><label><input type="radio" name="delivery">Доставка интернет-магазина</label></div>
-      <!-- атрибут data-mswidget-open обеспечивает открытие виджета при клике на элемент -->
       <div><label data-mswidget-open><input type="radio" name="delivery" id="ms_delivery">Доставка     Multiship</label></div>
       <p id="delivery_description"></p>
 </fieldset>
@@ -25,7 +24,6 @@
 <!--<fieldset>
       <legend>Доставка</legend>
       <div><label><input type="radio" name="delivery">Доставка интернет-магазина</label></div>
-      <!-- атрибут data-mswidget-open обеспечивает открытие виджета при клике на элемент -->
       <div><label data-mswidget-open><input type="radio" name="delivery" id="ms_delivery">Доставка     Multiship</label></div>
       <p id="delivery_description"></p>
 </fieldset>-->
